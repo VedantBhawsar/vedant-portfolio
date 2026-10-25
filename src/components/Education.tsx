@@ -1,3 +1,5 @@
+import SectionHeader from "./SectionHeader";
+
 interface EducationEntry {
   degree: string;
   timePeriod: string;
@@ -6,33 +8,34 @@ interface EducationEntry {
 
 const education: EducationEntry[] = [
   {
-    degree: "B.E. in Computer Science & Engineering — CGPA 7.9/10",
+    degree: "B.E. in Computer Science & Engineering",
     timePeriod: "Feb 2021 – Jun 2025",
-    institution: "SSBT College of Engineering & Technology, Jalgaon"
-  }
+    institution: "SSBT College of Engineering & Technology, Jalgaon · CGPA 7.9/10",
+  },
 ];
 
 const Education = () => {
   return (
-    <section className="container mx-auto max-w-[900px] mt-12 md:mt-16">
-      <h2 className="text-2xl font-semibold text-primary mb-6">Education</h2>
+    <section className="container mx-auto max-w-[1100px] mt-24 md:mt-32">
+      <SectionHeader
+        index="05"
+        kicker="Education"
+        title="Academics"
+        accentWord="Academics"
+      />
 
-      <div className="space-y-6 md:space-y-8">
+      <div className="space-y-6">
         {education.map((edu, index) => (
-          <div key={index} className="flex gap-6 md:gap-8">
-            <div className="w-[2px] bg-muted flex-shrink-0" />
-
-            <div className="flex-1 pb-2">
-              <h3 className="text-sm md:text-base font-semibold text-primary mb-2">
+          <div key={index} className="flex items-baseline justify-between gap-4 flex-wrap">
+            <div>
+              <h3 className="editorial-title text-xl text-foreground">
                 {edu.degree}
               </h3>
-              <p className="text-sm md:text-base font-medium text-muted-foreground mb-1">
-                {edu.timePeriod}
-              </p>
-              <p className="text-sm md:text-base font-medium text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground mt-1">
                 {edu.institution}
               </p>
             </div>
+            <span className="text-[11px] label-caps font-normal">{edu.timePeriod}</span>
           </div>
         ))}
       </div>

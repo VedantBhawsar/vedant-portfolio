@@ -4,40 +4,53 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7.1%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 7.1%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4.3%;
-    --secondary: 0 0% 70.2%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 10.2%;
-    --muted-foreground: 0 0% 67.1%;
-    --accent: 140 100% 50%;
-    --accent-foreground: 0 0% 4.3%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 10.2%;
-    --input: 0 0% 10.2%;
-    --ring: 140 100% 50%;
-    --radius: 0.625rem;
-    --nav-default: 0 0% 67.1%;
-    --nav-hover: 0 0% 50%;
-    --sidebar-background: 0 0% 4.3%;
-    --sidebar-foreground: 0 0% 90.2%;
-    --sidebar-primary: 0 0% 90.2%;
-    --sidebar-primary-foreground: 0 0% 4.3%;
-    --sidebar-accent: 0 0% 16.5%;
-    --sidebar-accent-foreground: 0 0% 90.2%;
-    --sidebar-border: 0 0% 16.5%;
-    --sidebar-ring: 145 57% 47.5%;
+    --background: 40 28% 95%;
+    --foreground: 24 12% 11%;
+    --card: 40 33% 97%;
+    --card-foreground: 24 12% 11%;
+    --popover: 40 33% 97%;
+    --popover-foreground: 24 12% 11%;
+    --primary: 8 63% 38%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 36 20% 89%;
+    --secondary-foreground: 24 12% 15%;
+    --muted: 36 18% 91%;
+    --muted-foreground: 26 8% 43%;
+    --accent: 8 63% 38%;
+    --accent-foreground: 40 33% 97%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 97%;
+    --border: 33 18% 86%;
+    --input: 33 18% 86%;
+    --ring: 8 63% 38%;
+    --radius: 0px;
+    --nav-default: 26 8% 43%;
+    --nav-hover: 24 12% 11%;
+    --sidebar-background: 40 28% 95%;
+    --sidebar-foreground: 26 8% 32%;
+    --sidebar-primary: 8 63% 38%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 36 18% 91%;
+    --sidebar-accent-foreground: 24 12% 11%;
+    --sidebar-border: 33 18% 86%;
+    --sidebar-ring: 8 63% 38%;
   }
 
   html {
     scroll-padding-top: 5rem;
+  }
+
+  .font-serif {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  }
+
+  .label-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    color: hsl(var(--muted-foreground));
   }
 
   html.lenis,
@@ -68,40 +81,41 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+
+  ::selection {
+    @apply bg-accent/20;
+  }
 }
 
 @layer utilities {
-  .animated-underline {
-    @apply relative;
+  .editorial-title {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 
-  .animated-underline::before {
-    content: '';
-    @apply absolute bg-muted-foreground;
-    height: 1.5px;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0;
-    transform: scaleY(1);
-    will-change: transform;
+  .editorial-title em {
+    font-style: italic;
+    color: hsl(var(--accent));
   }
 
-  .animated-underline::after {
-    content: '';
-    @apply absolute bg-white transition-transform duration-300 ease-out origin-left;
-    height: 1.5px;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0;
-    transform: scaleX(0) scaleY(1);
-    will-change: transform;
+  .section-overline {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  .animated-underline:hover::after {
-    transform: scaleX(1) scaleY(1);
+  .section-overline .index {
+    color: hsl(var(--accent));
   }
 
   .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 }

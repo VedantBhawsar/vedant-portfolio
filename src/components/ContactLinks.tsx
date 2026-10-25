@@ -1,89 +1,57 @@
 import { useState } from "react";
-import { Copy } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
+const EMAIL = "vedxntbhavsar@gmail.com";
+
 const ContactLinks = () => {
-  const [emailText, setEmailText] = useState("vedxntbhavsar@gmail.com");
+  const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("vedxntbhavsar@gmail.com");
-    setEmailText("Copied!");
-    setTimeout(() => setEmailText("vedxntbhavsar@gmail.com"), 1000);
-  };
-
-  const emailLink = {
-    icon: Copy,
-    text: emailText,
-    onClick: copyEmail,
-    href: undefined,
-    ariaLabel: "Copy email to clipboard",
-  };
-
-  const socialLinks = [
-    {
-      icon: FaLinkedin,
-      text: "LinkedIn",
-      href: "https://linkedin.com/in/vedantbhawsar",
-      ariaLabel: "Visit LinkedIn profile",
-    },
-    {
-      icon: FaGithub,
-      text: "GitHub",
-      href: "https://github.com/VedantBhawsar",
-      ariaLabel: "Visit GitHub profile",
-    },
-  ];
-
-  const renderLink = (
-    link: { icon: any; text: string; onClick?: () => void; href?: string; ariaLabel: string },
-    index: number
-  ) => {
-    const Icon = link.icon;
-    const content = (
-      <>
-        <Icon size={18} className="shrink-0" />
-        <span className={`text-sm md:text-[15px] transition-opacity duration-200 ${link.text === "Copied!" ? "opacity-100" : ""}`}>
-          {link.text}
-        </span>
-      </>
-    );
-
-    return link.href ? (
-      <a
-        key={index}
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-300 focus-ring rounded-sm px-2 py-1 w-fit"
-        aria-label={link.ariaLabel}
-      >
-        {content}
-      </a>
-    ) : (
-      <button
-        key={index}
-        onClick={link.onClick}
-        className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-300 focus-ring rounded-sm px-2 py-1 w-fit text-left"
-        aria-label={link.ariaLabel}
-      >
-        {content}
-      </button>
-    );
+    navigator.clipboard.writeText(EMAIL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
   };
 
   return (
-    <div className="container mx-auto max-w-[900px] mt-2 md:mt-4">
-      <div className="border-t border-muted mb-2 md:mb-4" />
+    <div className="container mx-auto max-w-[1100px] mt-8 md:mt-10">
+      <div className="border-t border-border pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <button
+          onClick={copyEmail}
+          className="flex items-center gap-2.5 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring"
+          aria-label="Copy email to clipboard"
+        >
+          {copied ? (
+            <Check size={15} className="text-[#2e7d32]" />
+          ) : (
+            <Copy size={15} className="text-muted-foreground" />
+          )}
+          <span className="font-mono text-[13px] tracking-tight">
+            {copied ? "Copied to clipboard" : EMAIL}
+          </span>
+        </button>
 
-      <div className="flex flex-col md:hidden gap-4 items-center">
-        {renderLink(emailLink, 0)}
-        {socialLinks.map((link, index) => renderLink(link, index + 1))}
-      </div>
-
-      <div className="hidden md:flex md:items-center md:justify-between">
-        <div>{renderLink(emailLink, 0)}</div>
-        <div className="flex items-center gap-8 lg:gap-10">
-          {socialLinks.map((link, index) => renderLink(link, index + 1))}
+        <div className="flex items-center gap-7">
+          <a
+            href="https://github.com/VedantBhawsar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring group"
+            aria-label="Visit GitHub profile"
+          >
+            <FaGithub size={15} className="text-muted-foreground group-hover:text-foreground transition-colors" />
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/vedantbhawsar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring group"
+            aria-label="Visit LinkedIn profile"
+          >
+            <FaLinkedin size={15} className="text-muted-foreground group-hover:text-foreground transition-colors" />
+            LinkedIn
+          </a>
         </div>
       </div>
     </div>

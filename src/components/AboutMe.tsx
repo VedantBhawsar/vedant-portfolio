@@ -1,13 +1,19 @@
+import SectionHeader from "./SectionHeader";
+
 const AboutMe = () => {
   return (
-    <section className="container mx-auto max-w-[900px] mt-12 md:mt-16">
-      <div className="max-w-[800px]">
-        <h2 className="text-2xl font-semibold text-primary mb-6">About Me</h2>
-        <p className="text-base leading-relaxed text-muted-foreground mb-3">
-          Full Stack Engineer focused on scalable SaaS systems, AI integrations, and event-driven
-          backend architecture. Specialized in Next.js, NestJS, TypeScript, and PostgreSQL, with
-          hands-on experience in event-driven architecture (BullMQ/Redis), AWS (S3, EC2), and
-          monorepo systems. Shipped features across two live products at a product company.
+    <section id="about" className="container mx-auto max-w-[1100px] mt-24 md:mt-32">
+      <div className="max-w-[720px]">
+        <SectionHeader index="00" kicker="About" title="The Short" accentWord="Short" />
+        <p className="text-base md:text-[17px] leading-[1.8] text-muted-foreground mb-4">
+          Full Stack Engineer focused on scalable SaaS systems, AI integrations,
+          and event-driven backend architecture. Specialized in Next.js, NestJS,
+          TypeScript, and PostgreSQL — with hands-on experience in event-driven
+          architecture (BullMQ / Redis), AWS (S3, EC2), and monorepo systems.
+        </p>
+        <p className="text-base md:text-[17px] leading-[1.8] text-muted-foreground">
+          Currently building features across a loan operating system at 8byte,
+          and shipping open-source tools that I use to learn out loud.
         </p>
       </div>
     </section>

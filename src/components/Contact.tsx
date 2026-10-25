@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { Copy, Check, ArrowUpRight } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 
 interface SocialLink {
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -10,48 +13,79 @@ const socialLinks: SocialLink[] = [
   {
     icon: FaGithub,
     url: "https://github.com/VedantBhawsar",
-    label: "GitHub"
+    label: "GitHub",
   },
   {
     icon: FaLinkedin,
     url: "https://linkedin.com/in/vedantbhawsar",
-    label: "LinkedIn"
+    label: "LinkedIn",
   },
   {
     icon: FaXTwitter,
     url: "https://x.com/VedantBhawsar8",
-    label: "X (Twitter)"
-  }
+    label: "X",
+  },
 ];
 
-const Contact = () => {
-  return (
-    <section id="contact" className="container mx-auto max-w-[900px] mt-12 md:mt-16 pb-12 md:pb-16">
-      <h2 className="text-2xl font-semibold text-primary mb-6">Let's Connect</h2>
+const EMAIL = "vedxntbhavsar@gmail.com";
 
-      <div className="flex flex-col items-center gap-6 md:gap-8">
-        <p className="text-base md:text-lg text-muted-foreground text-center max-w-[600px]">
-          Drop me a DM, always up for Tech Talk, Side Hustles, and Opportunities.
+const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(EMAIL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <section id="contact" className="container mx-auto max-w-[1100px] mt-24 md:mt-32">
+      <SectionHeader
+        index="07"
+        kicker="Contact"
+        title="Let's Talk."
+        accentWord="Talk."
+      />
+
+      <div className="max-w-[560px]">
+        <p className="text-base md:text-[17px] leading-[1.8] text-muted-foreground">
+          Drop me a DM — always up for a tech talk, a side project, or a new
+          opportunity. I read everything that lands in my inbox.
         </p>
 
-        <div className="flex items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-0 sm:divide-x sm:divide-border">
+          <button
+            onClick={copyEmail}
+            className="flex items-center gap-2.5 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring"
+            aria-label="Copy email to clipboard"
+          >
+            {copied ? (
+              <Check size={15} className="text-[#2e7d32]" />
+            ) : (
+              <Copy size={15} className="text-muted-foreground" />
+            )}
+            <span className="font-mono text-[13px] tracking-tight">
+              {copied ? "Copied to clipboard" : EMAIL}
+            </span>
+          </button>
+
           {socialLinks.map((social, index) => {
             const Icon = social.icon;
             return (
-              <div key={index} className="flex items-center gap-4">
-                <a
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 focus-ring rounded-sm p-1"
-                >
-                  <Icon size={24} />
-                </a>
-                {index < socialLinks.length - 1 && (
-                  <span className="text-muted-foreground">/</span>
-                )}
-              </div>
+              <a
+                key={index}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex items-center gap-2.5 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring sm:pl-6 group"
+              >
+                <Icon size={15} className="text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
+                <span>
+                  {social.label}
+                  <ArrowUpRight size={11} className="inline-block ml-1 -translate-y-0.5" />
+                </span>
+              </a>
             );
           })}
         </div>
