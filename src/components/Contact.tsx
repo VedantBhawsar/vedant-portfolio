@@ -1,97 +1,72 @@
-import { useState } from "react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { Copy, Check, ArrowUpRight } from "lucide-react";
-import SectionHeader from "./SectionHeader";
+import { useState } from 'react'
+import { site } from '../data/content'
+import { Arrow, LoopVideo, MaybeLink, Reveal } from './primitives'
 
-interface SocialLink {
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  url: string;
-  label: string;
-}
+export function Contact() {
+  const [copied, setCopied] = useState(false)
 
-const socialLinks: SocialLink[] = [
-  {
-    icon: FaGithub,
-    url: "https://github.com/VedantBhawsar",
-    label: "GitHub",
-  },
-  {
-    icon: FaLinkedin,
-    url: "https://linkedin.com/in/vedantbhawsar",
-    label: "LinkedIn",
-  },
-  {
-    icon: FaXTwitter,
-    url: "https://x.com/VedantBhawsar8",
-    label: "X",
-  },
-];
-
-const EMAIL = "vedxntbhavsar@gmail.com";
-
-const Contact = () => {
-  const [copied, setCopied] = useState(false);
-
-  const copyEmail = () => {
-    navigator.clipboard.writeText(EMAIL);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${site.email}`
+    }
+  }
 
   return (
-    <section id="contact" className="container mx-auto max-w-[1100px] mt-24 md:mt-32">
-      <SectionHeader
-        index="07"
-        kicker="Contact"
-        title="Let's Talk."
-        accentWord="Talk."
-      />
+    <section id="contact" className="mt-24 scroll-mt-16 md:mt-40">
+      <div className="relative isolate overflow-hidden bg-[#0f0e0c] text-[#f2ede3]">
+        <LoopVideo
+          src={site.media.contactVideo}
+          label="Aerial view of surf breaking over dark water"
+          className="absolute inset-0 -z-20 size-full object-cover opacity-60 saturate-[0.35]"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#0f0e0c] via-[#0f0e0c]/45 to-[#0f0e0c]/25" aria-hidden />
 
-      <div className="max-w-[560px]">
-        <p className="text-base md:text-[17px] leading-[1.8] text-muted-foreground">
-          Drop me a DM — always up for a tech talk, a side project, or a new
-          opportunity. I read everything that lands in my inbox.
-        </p>
+        <div className="mx-auto max-w-[1560px] px-4 pt-20 pb-12 md:px-8 md:pt-32">
+          <p className="label text-[#f2ede3]/75!">
+            <span className="tabular">07</span> — Contact
+          </p>
+          <Reveal>
+            <h2 className="mt-6 font-serif text-[clamp(5rem,19vw,20rem)] leading-[0.86] tracking-[-0.03em]">
+              Let's <em>Talk.</em>
+            </h2>
+          </Reveal>
 
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-0 sm:divide-x sm:divide-border">
-          <button
-            onClick={copyEmail}
-            className="flex items-center gap-2.5 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring"
-            aria-label="Copy email to clipboard"
-          >
-            {copied ? (
-              <Check size={15} className="text-[#2e7d32]" />
-            ) : (
-              <Copy size={15} className="text-muted-foreground" />
-            )}
-            <span className="font-mono text-[13px] tracking-tight">
-              {copied ? "Copied to clipboard" : EMAIL}
-            </span>
-          </button>
+          <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-24">
+            <p className="col-span-12 text-lg leading-relaxed text-[#f2ede3]/85 md:col-span-5">
+              Drop me a DM — always up for a tech talk, a side project, or a new opportunity. I read everything that lands in my inbox.
+            </p>
+            <div className="col-span-12 md:col-span-6 md:col-start-7">
+              <p className="label text-[#f2ede3]/70!">Email</p>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                <a href={`mailto:${site.email}`} className="link-underline font-serif text-[clamp(1.6rem,3.1vw,3rem)] leading-tight break-all">
+                  {site.email}
+                </a>
+                <button type="button" onClick={copy} className="label min-h-11 cursor-pointer text-[#f2ede3]/80! hover:text-[#f2ede3]!">
+                  <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+              <ul className="mt-5 flex gap-6 text-sm">
+                {site.socials.map((s) => (
+                  <li key={s.label}>
+                    <MaybeLink href={s.href} className="inline-flex items-center gap-1.5">
+                      {s.label} <Arrow />
+                    </MaybeLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-          {socialLinks.map((social, index) => {
-            const Icon = social.icon;
-            return (
-              <a
-                key={index}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex items-center gap-2.5 text-[13px] font-medium text-foreground hover:text-accent transition-colors duration-300 focus-ring sm:pl-6 group"
-              >
-                <Icon size={15} className="text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
-                <span>
-                  {social.label}
-                  <ArrowUpRight size={11} className="inline-block ml-1 -translate-y-0.5" />
-                </span>
-              </a>
-            );
-          })}
+          <footer className="mt-20 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-[#f2ede3]/20 pt-5">
+            <p className="label text-[#f2ede3]/70!">© 2026 {site.name}</p>
+            <p className="label text-[#f2ede3]/70!">Handcrafted in {site.location}</p>
+          </footer>
         </div>
       </div>
     </section>
-  );
-};
-
-export default Contact;
+  )
+}

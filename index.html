@@ -2,35 +2,99 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vedant Bhavsar — Full Stack Engineer</title>
-    <link rel="icon" href="https://avatars.githubusercontent.com/u/97240349?v=4" type="image/png" />
-
-    <!-- Primary -->
-    <meta name="description" content="Full Stack Engineer specializing in scalable SaaS systems, AI integrations, and event-driven backend architecture. Currently building a loan operating system at 8byte, Bengaluru." />
+    <meta
+      name="description"
+      content="Vedant Bhavsar is a full stack engineer in Bengaluru building scalable SaaS platforms, AI-powered products and event-driven backends."
+    />
     <meta name="author" content="Vedant Bhavsar" />
-    <meta name="keywords" content="Vedant Bhavsar, Full Stack Engineer, Next.js, NestJS, TypeScript, React, SaaS, Backend, AI" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.vedxnt.com/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Vedant Bhavsar" />
+    <meta property="og:url" content="https://www.vedxnt.com/" />
     <meta property="og:title" content="Vedant Bhavsar — Full Stack Engineer" />
-    <meta property="og:description" content="Full Stack Engineer specializing in scalable SaaS systems, AI integrations, and event-driven backend architecture." />
-    <meta property="og:image" content="/og-image.png" />
-    <meta property="og:url" content="https://vedant-portfolio-1.vercel.app" />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Vedant Bhavsar is a full stack engineer in Bengaluru building scalable SaaS platforms, AI-powered products and event-driven backends."
+    />
+    <meta property="og:image" content="https://www.vedxnt.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vedant Bhavsar, Full Stack Engineer. Systems Built to Be Remembered." />
+    <meta property="profile:first_name" content="Vedant" />
+    <meta property="profile:last_name" content="Bhavsar" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@VedantBhawsar8" />
     <meta name="twitter:title" content="Vedant Bhavsar — Full Stack Engineer" />
-    <meta name="twitter:description" content="Full Stack Engineer specializing in scalable SaaS systems, AI integrations, and event-driven backend architecture." />
-    <meta name="twitter:image" content="https://nirajrajput.vercel.app/og-image.png" />
-    <meta name="twitter:site" content="@VedantBhawsar8" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <meta
+      name="twitter:description"
+      content="Vedant Bhavsar is a full stack engineer in Bengaluru building scalable SaaS platforms, AI-powered products and event-driven backends."
+    />
+    <meta name="twitter:image" content="https://www.vedxnt.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Vedant Bhavsar, Full Stack Engineer. Systems Built to Be Remembered." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://www.vedxnt.com/",
+        "name": "Vedant Bhavsar — Full Stack Engineer",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Vedant Bhavsar",
+          "url": "https://www.vedxnt.com/",
+          "jobTitle": "Full Stack Engineer",
+          "description": "Full Stack Engineer focused on scalable SaaS systems, AI integrations, and event-driven backend architecture.",
+          "worksFor": { "@type": "Organization", "name": "8byte" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "SSBT College of Engineering & Technology, Jalgaon" },
+          "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+          "knowsAbout": ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Redis", "AWS", "Event-driven architecture"],
+          "sameAs": [
+            "https://github.com/VedantBhawsar",
+            "https://linkedin.com/in/vedantbhawsar",
+            "https://x.com/VedantBhawsar8"
+          ]
+        }
+      }
+    </script>
+
+    <meta name="theme-color" content="#f2ede3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <noscript>
+      <style>
+        [style*='opacity:0'],
+        [style*='translateY'],
+        [style*='clip-path'],
+        [data-collapsible] {
+          height: auto !important;
+          opacity: 1 !important;
+          transform: none !important;
+          clip-path: none !important;
+          visibility: visible !important;
+        }
+      </style>
+    </noscript>
+    <script>
+      // Set the theme before first paint so there is no flash.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

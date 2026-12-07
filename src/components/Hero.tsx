@@ -1,116 +1,128 @@
-import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useRef } from 'react'
+import { site } from '../data/content'
+import { useIstClock } from '../lib/clock'
+import { useScrollTo } from '../lib/smooth'
+import { Arrow, EASE, LoopVideo, MaybeLink } from './primitives'
+// import { Reel } from './Reel'
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1uZ2Yj19byjA6XJsaXhyOg-tX-khFGHfZ/view?usp=sharing";
+function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
+  return (
+    <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+      <motion.span
+        className="block"
+        initial={{ y: '112%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 1.25, delay, ease: EASE }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  )
+}
 
-const STACK_LABELS = ["Next.js", "NestJS", "PostgreSQL", "Redis", "AWS"];
+export function Hero() {
+  const go = useScrollTo()
+  const time = useIstClock()
+  const plate = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: plate, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-9%', '9%'])
+  const inset = useTransform(scrollYProgress, [0, 0.42], ['5%', '0%'])
+  const clipPath = useTransform(inset, (v) => `inset(0 ${v} 0 ${v})`)
 
-const Hero = () => {
-  const scrollTo = (target: string) => {
-    const lenis = (window as any).lenis;
-    if (lenis) lenis.scrollTo(target, { offset: -72, duration: 1.2 });
-    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-  };
+  const fadeUp = (delay: number) => ({
+    initial: { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease: EASE },
+  })
 
   return (
-    <section id="hero" className="container mx-auto max-w-[1100px] pt-28 md:pt-40">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-14 items-start">
-        <div>
-          <p className="label-caps mb-5 flex items-center gap-3">
-            <span className="w-6 h-px bg-accent inline-block" />
-            Full Stack Engineer — Bengaluru, India
+    <section id="top" className="pt-24 md:pt-28">
+      <div className="mx-auto max-w-[1560px] px-4 md:px-8">
+        <motion.div {...fadeUp(0.1)} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-rule pb-3">
+          <p className="label">{site.role} — {site.location}</p>
+          <p className="label flex items-center gap-2">
+            <span className="relative flex size-1.5" aria-hidden>
+              <span className="absolute inset-0 animate-ping rounded-full bg-live opacity-60" />
+              <span className="relative size-1.5 rounded-full bg-live" />
+            </span>
+            Available for select engagements
           </p>
+        </motion.div>
 
-          <h1 className="editorial-title text-[44px] md:text-[64px] leading-[1.05] text-foreground mb-6">
-            Systems Built to Be <em>Remembered.</em>
-          </h1>
+        <h1 className="pt-8 font-serif text-[clamp(3.6rem,12.2vw,12.5rem)] leading-[0.92] tracking-[-0.025em] md:pt-12">
+          <Line delay={0.15}>Systems Built</Line>
+          <Line delay={0.27}>
+            <span className="md:pl-[1.2em]">to <em className="text-accent">Be Remembered.</em></span>
+          </Line>
+        </h1>
 
-          <p className="text-base md:text-[18px] leading-relaxed text-muted-foreground max-w-[520px] mb-8">
-            I design and ship scalable SaaS platforms, AI-powered products, and
-            event-driven backends — end to end, with care for the details that
-            survive real traffic.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => scrollTo("#work")}
-              className="inline-flex items-center gap-2 bg-accent text-accent-foreground text-sm font-medium px-5 py-3 hover:bg-[#7d2319] transition-colors duration-300 focus-ring"
+        <div className="grid grid-cols-12 gap-x-6 gap-y-7 pt-10 pb-12 md:pt-14 md:pb-16">
+          <motion.p
+            {...fadeUp(0.6)}
+            className="col-span-12 text-lg leading-relaxed text-ink-2 md:col-span-6 md:col-start-7 md:text-xl md:leading-[1.5]"
+          >
+            I design and ship scalable SaaS platforms, AI-powered products, and event-driven backends — end to end, with care for the details that survive real traffic.
+          </motion.p>
+          <motion.div {...fadeUp(0.72)} className="col-span-12 flex flex-wrap gap-3 md:col-span-6 md:col-start-7">
+            <a
+              href="#work"
+              onClick={(e) => { e.preventDefault(); go('#work') }}
+              className="group inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform active:scale-[0.97]"
             >
               See Recent Work
-              <ArrowUpRight size={15} />
-            </button>
-            <button
-              onClick={() => scrollTo("#contact")}
-              className="inline-flex items-center gap-2 border border-foreground text-foreground text-sm font-medium px-5 py-3 hover:bg-foreground hover:text-background transition-colors duration-300 focus-ring"
+              <Arrow className="rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => { e.preventDefault(); go('#contact') }}
+              className="inline-flex items-center gap-2 border border-rule-strong px-5 py-3 text-sm font-medium transition-[background-color,transform] hover:bg-paper-2 active:scale-[0.97]"
             >
               Get in touch
-            </button>
-          </div>
-        </div>
-
-        <div className="lg:w-[300px] shrink-0">
-          <div className="bg-card border border-border p-6 md:p-7">
-            <div className="mx-auto w-32 h-32 rounded-full overflow-hidden mb-5 ring-1 ring-border">
-              <img
-                src="https://avatars.githubusercontent.com/u/97240349?v=4"
-                alt="Vedant Bhavsar"
-                className="w-full h-full object-cover"
-                draggable={false}
-              />
-            </div>
-            <p className="editorial-title italic text-center text-lg text-foreground">
-              Vedant Bhavsar
-            </p>
-            <p className="text-center text-[11px] label-caps mt-1.5 font-normal">
-              Full Stack Systems &amp; Architecture
-            </p>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-2 text-[12px] font-medium border border-border px-3 py-2.5 text-foreground hover:bg-muted transition-colors duration-300 focus-ring"
-            >
-              View Resume
-              <ArrowUpRight size={13} />
             </a>
-          </div>
-
-          <div className="mt-4 flex items-center justify-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2e7d32] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2e7d32]" />
-            </span>
-            <span className="text-[12px] text-muted-foreground">
-              Available for select engagements
-            </span>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      <div className="mt-14 md:mt-20">
-        <div className="border-t border-border pt-6">
-          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-0">
-            <p className="label-caps shrink-0 md:w-48">Core Stack</p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              {STACK_LABELS.map((label, i) => (
-                <span key={label} className="flex items-center gap-3">
-                  <span className="text-[13px] text-muted-foreground font-medium tracking-wide">
-                    {label}
-                  </span>
-                  {i < STACK_LABELS.length - 1 && (
-                    <span className="text-border text-sm">/</span>
-                  )}
-                </span>
-              ))}
-            </div>
-            <p className="label-caps mt-3 md:mt-0 md:ml-auto font-normal">
-              IST (UTC+5:30)
-            </p>
-          </div>
+      {/* <Reel /> */}
+
+      <motion.div ref={plate} style={{ clipPath }} className="relative h-[62vh] min-h-[340px] overflow-hidden bg-paper-2 md:h-[88vh]">
+        <motion.div style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
+          <LoopVideo src={site.media.heroVideo} label="Silver folds rippling slowly" className="plate size-full object-cover" />
+        </motion.div>
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 bg-linear-to-t from-black/55 to-transparent px-[7%] pt-24 pb-5 md:pb-7">
+          <p className="label text-white/85!">Fig. 00 — Full Stack Systems &amp; Architecture</p>
+          <p className="label tabular text-white/85!">{time} IST</p>
         </div>
+      </motion.div>
+
+      <div className="mx-auto max-w-[1560px] px-4 md:px-8">
+        <dl className="grid grid-cols-2 border-b border-rule md:grid-cols-4">
+          <Meta term="Practice" value="Full Stack Systems & Architecture" />
+          <Meta term="Core Stack" value={site.stack.join(' / ')} />
+          <Meta term="Timezone" value="IST (UTC+5:30)" />
+          <div className="col-span-2 border-t border-rule py-5 md:col-span-1 md:border-t-0 md:pl-6">
+            <dt className="label">Contact</dt>
+            <dd className="mt-2 text-sm leading-relaxed">
+              <a href={`mailto:${site.email}`} className="link-underline break-all">{site.email}</a>
+              <span className="mt-0.5 flex gap-3 text-ink-2">
+                {site.socials.slice(0, 2).map((s) => (
+                  <MaybeLink key={s.label} href={s.href}>{s.label}</MaybeLink>
+                ))}
+              </span>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default Hero;
+function Meta({ term, value }: { term: string; value: string }) {
+  return (
+    <div className="py-5 pr-4 md:border-r md:border-rule md:pl-6 md:first:pl-0 [&:nth-child(2)]:md:pl-6">
+      <dt className="label">{term}</dt>
+      <dd className="mt-2 text-sm leading-relaxed">{value}</dd>
+    </div>
+  )
+}

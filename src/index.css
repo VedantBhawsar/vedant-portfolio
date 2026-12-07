@@ -1,121 +1,185 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Paper & ink. Light is warm newsprint, dark is the same page at night.
+   Every color is a token so both themes stay in step.
+------------------------------------------------------------------- */
+:root {
+  --paper: #f2ede3;
+  --paper-2: #ebe5d8;
+  --ink: #1a1814;
+  --ink-2: #3b3730;
+  --muted: #6e675b;
+  --rule: rgb(26 24 20 / 0.14);
+  --rule-strong: rgb(26 24 20 / 0.32);
+  --accent: #b23a1e;
+  --accent-ink: #f8f3ea;
+  --live: #2f7d4f;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #11100e;
+  --paper-2: #1a1916;
+  --ink: #ece6da;
+  --ink-2: #cfc8ba;
+  --muted: #958e80;
+  --rule: rgb(236 230 218 / 0.12);
+  --rule-strong: rgb(236 230 218 / 0.28);
+  --accent: #e8714f;
+  --accent-ink: #11100e;
+  --live: #5fc58a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-live: var(--live);
+
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 @layer base {
-  :root {
-    --background: 40 28% 95%;
-    --foreground: 24 12% 11%;
-    --card: 40 33% 97%;
-    --card-foreground: 24 12% 11%;
-    --popover: 40 33% 97%;
-    --popover-foreground: 24 12% 11%;
-    --primary: 8 63% 38%;
-    --primary-foreground: 40 33% 97%;
-    --secondary: 36 20% 89%;
-    --secondary-foreground: 24 12% 15%;
-    --muted: 36 18% 91%;
-    --muted-foreground: 26 8% 43%;
-    --accent: 8 63% 38%;
-    --accent-foreground: 40 33% 97%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 40 33% 97%;
-    --border: 33 18% 86%;
-    --input: 33 18% 86%;
-    --ring: 8 63% 38%;
-    --radius: 0px;
-    --nav-default: 26 8% 43%;
-    --nav-hover: 24 12% 11%;
-    --sidebar-background: 40 28% 95%;
-    --sidebar-foreground: 26 8% 32%;
-    --sidebar-primary: 8 63% 38%;
-    --sidebar-primary-foreground: 40 33% 97%;
-    --sidebar-accent: 36 18% 91%;
-    --sidebar-accent-foreground: 24 12% 11%;
-    --sidebar-border: 33 18% 86%;
-    --sidebar-ring: 8 63% 38%;
-  }
-
   html {
-    scroll-padding-top: 5rem;
-  }
-
-  .font-serif {
-    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-  }
-
-  .label-caps {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 14px;
-    color: hsl(var(--muted-foreground));
-  }
-
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
-  .lenis.lenis-smooth iframe {
-    pointer-events: none;
-  }
-
-  * {
-    @apply border-border;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    background: var(--paper);
   }
 
   ::selection {
-    @apply bg-accent/20;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Paper grain. Very faint, gives the flat color some tooth. */
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .grain::before {
+    mix-blend-mode: screen;
+    opacity: 0.045;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Print-plate treatment for photos and video: desaturated, a touch of warmth. */
+  .plate {
+    filter: grayscale(0.85) sepia(0.18) contrast(1.05) brightness(0.98);
+    transition: filter 0.7s var(--ease-out-quart);
+  }
+  .dark .plate {
+    filter: grayscale(0.85) sepia(0.12) contrast(1.08) brightness(0.82);
+  }
+  .group:hover .plate,
+  .group:focus-visible .plate {
+    filter: grayscale(0) sepia(0) contrast(1) brightness(1);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s var(--ease-out-quart);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
   }
 }
 
 @layer utilities {
-  .editorial-title {
-    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Theme switch uses a view transition that grows from the toggle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    filter: none !important;
   }
 
-  .editorial-title em {
-    font-style: italic;
-    color: hsl(var(--accent));
-  }
-
-  .section-overline {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: hsl(var(--muted-foreground));
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .section-overline .index {
-    color: hsl(var(--accent));
-  }
-
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

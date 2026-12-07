@@ -1,33 +1,20 @@
-import { createRoot } from "react-dom/client";
-import { useEffect } from "react";
-import Lenis from "lenis";
-import App from "./App.tsx";
-import "./index.css";
+import { StrictMode } from 'react'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/jetbrains-mono'
+import 'lenis/dist/lenis.css'
+import './index.css'
+import App from './App.tsx'
 
-function Root() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+const root = document.getElementById('root')!
+const app = (
+  <StrictMode>
+    <App />
+  </StrictMode>
+)
 
-    (window as any).lenis = lenis;
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-      delete (window as any).lenis;
-    };
-  }, []);
-
-  return <App />;
-}
-
-createRoot(document.getElementById("root")!).render(<Root />);
+// Production HTML is prerendered, so attach to it. The dev server starts empty.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)
