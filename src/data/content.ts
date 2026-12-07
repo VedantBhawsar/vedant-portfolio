@@ -61,13 +61,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Editorial Portfolio',
+    title: 'Keepsake',
     summary:
       'A warm, print-inspired photographer portfolio — editorial serif typography, archival hairline layout, and a disciplined paper-and-ink aesthetic. Built as a single-page Vite + React experience with smooth scroll and a fully custom design system.',
     stack: ['React 18', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Lenis'],
     live: 'https://photographers-portfolio-nine.vercel.app/',
     image: '/projects/photographers.jpg',
     alt: 'Photography studio homepage with the headline Stories Worth Remembering beside a wedding photo',
+    screenshot: true,
+  },
+  {
+    title: 'Saffron Studio',
+    summary:
+      'Photography studio website for weddings, maternity, newborn and family shoots — a full-bleed cinematic hero, eleven service categories with their own pages, a portfolio filterable by occasion, and package and booking sections that lead to an enquiry.',
+    stack: ['Next.js', 'React', 'CSS'],
+    live: 'https://saffron-studio.vercel.app/',
+    image: '/projects/saffron.jpg',
+    alt: 'Saffron Studio homepage with the headline Every chapter, beautifully told over a wedding under a floral mandap',
     screenshot: true,
   },
   {
@@ -126,7 +136,7 @@ export const projects: Project[] = [
 
 // Captures of the live sites shown in the hero reel. Each `title` must match a project above.
 export const reel = [
-  { title: 'Editorial Portfolio', image: '/projects/reel/photographers.jpg', alt: 'Photography portfolio gallery titled A Collection of Moments' },
+  { title: 'Keepsake', image: '/projects/reel/photographers.jpg', alt: 'Photography portfolio gallery titled A Collection of Moments' },
   { title: 'ClipFlow', image: '/projects/reel/clipflow.jpg', alt: 'ClipFlow page explaining that publishing one video is five separate steps' },
   { title: 'HookScope', image: '/projects/reel/hookscope.jpg', alt: 'HookScope page showing the four stages between a webhook being sent and delivered' },
   { title: 'Sniplink', image: '/projects/reel/sniplink.jpg', alt: 'Sniplink homepage with the headline Short links, Big insights' },
