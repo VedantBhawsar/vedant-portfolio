@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useId, useRef, useState } from 'react'
 import { about, education, experience, focus, site, toolkit, writing, type Job } from '../data/content'
+import { blogPath, posts } from '../data/posts'
 import { Arrow, EASE, MaybeLink, Reveal, SectionHead } from './primitives'
 
 const shell = 'mx-auto max-w-[1560px] scroll-mt-20 px-4 pt-24 md:px-8 md:pt-40'
@@ -214,6 +215,10 @@ export function Education() {
 }
 
 export function Writing() {
+  const entries = [
+    ...posts.slice(0, 4).map((p) => ({ title: p.title, excerpt: p.description, href: `${blogPath}/${p.slug}`, label: p.section })),
+    ...writing.posts.map((p) => ({ ...p, label: `${p.date} · Medium` })),
+  ]
   return (
     <section id="writing" className={shell}>
       <SectionHead
@@ -221,16 +226,16 @@ export function Writing() {
         kicker="Writing"
         title="Field Notes"
         aside={
-          <MaybeLink href={writing.allHref} className="inline-flex items-center gap-1.5 text-sm font-medium">
-            View all {writing.total} <Arrow className="text-accent" />
+          <MaybeLink href={blogPath} className="inline-flex items-center gap-1.5 text-sm font-medium">
+            All {posts.length} guides <Arrow className="text-accent" />
           </MaybeLink>
         }
       />
       <ul className="border-b border-rule">
-        {writing.posts.map((post) => (
+        {entries.map((post) => (
           <li key={post.title} className="border-t border-rule">
             <MaybeLink href={post.href} className="group grid grid-cols-12 items-baseline gap-x-6 gap-y-2 py-7">
-              <span className="label tabular col-span-12 md:col-span-3">{post.date}</span>
+              <span className="label tabular col-span-12 md:col-span-3">{post.label}</span>
               <span className="col-span-12 md:col-span-8">
                 <span className="block font-serif text-[clamp(1.6rem,2.7vw,2.5rem)] leading-[1.1] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5">
                   {post.title}
@@ -241,6 +246,9 @@ export function Writing() {
           </li>
         ))}
       </ul>
+      <MaybeLink href={writing.mediumHref} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
+        More on Medium <Arrow className="text-accent" />
+      </MaybeLink>
     </section>
   )
 }

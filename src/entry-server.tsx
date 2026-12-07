@@ -8,3 +8,5 @@ export const render = () =>
       <App />
     </StrictMode>,
   )
+
+export { blogPages, sitemap } from './blog/render'

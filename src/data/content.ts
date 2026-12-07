@@ -186,22 +186,14 @@ export const experience: Job[] = [
     ],
   },
   {
-    company: 'Real List Pvt. Ltd.',
-    role: 'Full Stack Intern',
-    where: 'Remote',
-    when: 'Jun 2024 — Sept 2024',
-    points: [
-      'Built core platform features end-to-end — property search with filters, listings management, agent profiles, and a subscription billing system — as part of a 4-person dev team using Next.js, Express.js, and MongoDB.',
-      'Designed a property billing and tax calculation engine that auto-generates itemised cost breakdowns for real estate transactions, replacing a fully manual process and cutting invoice preparation from hours to seconds.',
-      'Built an analytics dashboard backed by MongoDB aggregation pipelines, surfacing key platform metrics to agents and admins in real time.',
-    ],
-  },
-  {
-    company: 'ContractFlo Technologies',
+    company: 'ContractFlo / Real List',
     role: 'Full Stack Developer Intern',
     where: 'Pune, India · Hybrid',
     when: 'Jun 2024 — Oct 2024',
     points: [
+      'Built core platform features end-to-end — property search with filters, listings management, agent profiles, and a subscription billing system — as part of a 4-person dev team using Next.js, Express.js, and MongoDB.',
+      'Designed a property billing and tax calculation engine that auto-generates itemised cost breakdowns for real estate transactions, replacing a fully manual process and cutting invoice preparation from hours to seconds.',
+      'Built an analytics dashboard backed by MongoDB aggregation pipelines, surfacing key platform metrics to agents and admins in real time.',
       'Developed and maintained responsive web applications using React.js for the frontend and Express.js for the backend.',
       'Optimized application performance and ensured seamless integration between frontend and backend systems.',
       'Worked with MongoDB, Redux, and Docker across the full stack.',
@@ -250,8 +242,7 @@ export const education = {
 }
 
 export const writing = {
-  allHref: 'https://vedantbhavsar.medium.com/',
-  total: 10,
+  mediumHref: 'https://vedantbhavsar.medium.com/',
   posts: [
     {
       title: 'Backend Technologies That We Must Know (Things I Learned the Hard Way).',

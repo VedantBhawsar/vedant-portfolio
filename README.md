@@ -19,3 +19,13 @@ Light and dark colors are tokens at the top of `src/index.css`.
 
 Stock media comes from Unsplash and Pexels and is hotlinked. Replace it
 with your own project screenshots when you have them.
+
+## Blog
+
+Posts are served at `/d/<slug>` as static HTML. To add one:
+
+1. Add an entry to `src/data/posts.ts`.
+2. Write the body in `src/content/blog/<slug>.md`.
+3. Run `node scripts/og-images.mjs` to create its share image (needs Google Chrome).
+
+The build generates the pages, structured data and `sitemap.xml`.
