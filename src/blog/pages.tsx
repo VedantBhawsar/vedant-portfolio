@@ -99,10 +99,19 @@ export function PostPage({ post, html, headings, minutes }: { post: Post; html: 
         </p>
 
         <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-10 border-t border-rule pt-10 md:mt-14">
-          <nav aria-label="On this page" className="col-span-12 lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
+          <nav aria-label="On this page" data-toc className="col-span-12 lg:sticky lg:top-24 lg:col-span-3 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto">
             <p className="label">On this page</p>
-            <ol className="mt-3 space-y-2 text-sm text-ink-2">
-              {headings.map((h) => <li key={h.id}><a href={`#${h.id}`} className="hover:text-accent">{h.text}</a></li>)}
+            <ol className="mt-3 text-sm text-ink-2 lg:border-l lg:border-rule">
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <a
+                    href={`#${h.id}`}
+                    className="block py-1 transition-colors duration-300 hover:text-accent lg:-ml-px lg:border-l-2 lg:border-transparent lg:py-1.5 lg:pl-4 lg:aria-[current]:border-accent lg:aria-[current]:text-accent"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
             </ol>
           </nav>
           <div className="col-span-12 min-w-0 lg:col-span-8 lg:col-start-5">
