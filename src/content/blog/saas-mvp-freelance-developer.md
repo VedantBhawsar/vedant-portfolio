@@ -60,6 +60,6 @@ Keep some of the budget back, perhaps a quarter, for the month after launch. Tha
 3. **Week 3:** Finish the path. Watch two real users try it without helping them.
 4. **Week 4:** Fix what confused them, then decide whether to add payment or invite more people.
 
-Some products need longer. If four weeks can't produce anything a person can use, the path is still too wide.
+Some products need longer, and [these web app timelines](/d/how-long-does-it-take-to-build-a-web-app) show why. If four weeks can't produce anything a person can use, the path is still too wide.
 
 Ready to start? Put your sentence at the top of a [project brief](/d/website-project-brief-template).

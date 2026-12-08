@@ -3,7 +3,7 @@
 import { Marked } from 'marked'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { site } from '../data/content'
-import { blogPath, posts, type Post } from '../data/posts'
+import { blogPath, listedPosts, posts, type Post } from '../data/posts'
 import { BlogIndex, PostPage, type Heading } from './pages'
 
 const origin = 'https://www.vedxnt.com'
@@ -131,7 +131,7 @@ export function blogPages(): Page[] {
           inLanguage: 'en',
           author: { '@id': personId },
           publisher: { '@id': personId },
-          blogPost: posts.map(posting),
+          blogPost: listedPosts.map(posting),
         },
         person,
         breadcrumbs([['Home', '/'], ['Writing', blogPath]]),

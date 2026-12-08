@@ -9,6 +9,8 @@ export type Post = {
   published: string
   /** Set only when the content really changes. */
   updated?: string
+  /** Published and in the sitemap, but left off the homepage and /d. */
+  unlisted?: boolean
 }
 
 export const blogPath = '/d'
@@ -111,4 +113,63 @@ export const posts: Post[] = [
     keywords: ['AI chatbot for business documents', 'RAG chatbot development', 'freelance AI developer'],
     published: '2026-12-08',
   },
+
+  // Search-only guides. See `unlisted` above.
+  {
+    slug: 'hire-freelance-developer-india-remotely',
+    title: 'Hire a Freelance Developer in India: A Remote Guide',
+    description: 'Hiring a freelance developer in India from abroad? See time zone overlap by city, typical rates, code ownership, payments and when to hire locally.',
+    section: 'Hiring',
+    keywords: ['hire freelance developer India', 'hire remote developer India', 'freelance developer India'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
+  {
+    slug: 'hire-freelance-nodejs-developer',
+    title: 'Hire a Freelance Node.js Developer: 6 Questions to Ask',
+    description: 'When you need a freelance Node.js developer, six questions that reveal backend experience, which versions are supported, and a good first milestone.',
+    section: 'Hiring',
+    keywords: ['hire freelance Node.js developer', 'freelance backend developer', 'freelance NestJS developer'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
+  {
+    slug: 'take-over-unfinished-web-project',
+    title: 'Developer Left Your Web Project Unfinished? What to Do',
+    description: 'What to do when a developer leaves your website or app unfinished: secure your accounts, get a short audit, and decide whether to repair or rebuild.',
+    section: 'Planning',
+    keywords: ['developer left project unfinished', 'take over web project', 'website rescue developer'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
+  {
+    slug: 'spreadsheet-to-web-app',
+    title: 'Turn a Spreadsheet Into a Web App: When and How',
+    description: 'How to tell when a spreadsheet should become a web app, the cheaper options to try first, what to build in version one, and how to move your data.',
+    section: 'Planning',
+    keywords: ['spreadsheet to web app', 'convert Excel to web app', 'custom web app developer'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
+  {
+    slug: 'how-long-does-it-take-to-build-a-web-app',
+    title: 'How Long Does It Take to Build a Web App?',
+    description: 'How long a website or web app takes with a freelance developer, why 120 hours is not three weeks, what causes delays, and how to plan for a deadline.',
+    section: 'Planning',
+    keywords: ['how long does it take to build a web app', 'web development timeline', 'how long to build a website'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
+  {
+    slug: 'razorpay-integration-checklist',
+    title: 'Razorpay Integration Checklist for Websites',
+    description: 'A Razorpay integration checklist: fees, server-side orders, signature checks, capture, webhooks, and the tests that stop paid orders going missing.',
+    section: 'Building',
+    keywords: ['Razorpay integration', 'Razorpay integration developer', 'payment gateway integration India'],
+    published: '2026-12-08',
+    unlisted: true,
+  },
 ]
+
+/** Posts shown on the homepage and /d. */
+export const listedPosts = posts.filter((p) => !p.unlisted)

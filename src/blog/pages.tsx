@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Arrow } from '../components/primitives'
 import { nav, site } from '../data/content'
-import { blogPath, posts, type Post } from '../data/posts'
+import { blogPath, listedPosts, type Post } from '../data/posts'
 
 export type Heading = { id: string; text: string }
 
@@ -72,7 +72,7 @@ export function BlogIndex() {
           Guides for founders and small businesses hiring a freelance developer: what it costs, what to put in writing, and what good work looks like.
         </p>
         <ul className="border-b border-rule">
-          {posts.map((post) => <PostRow key={post.slug} post={post} />)}
+          {listedPosts.map((post) => <PostRow key={post.slug} post={post} />)}
         </ul>
       </div>
     </Layout>
@@ -80,7 +80,7 @@ export function BlogIndex() {
 }
 
 export function PostPage({ post, html, headings, minutes }: { post: Post; html: string; headings: Heading[]; minutes: number }) {
-  const others = posts.filter((p) => p !== post)
+  const others = listedPosts.filter((p) => p !== post)
   const related = [...others.filter((p) => p.section === post.section), ...others.filter((p) => p.section !== post.section)].slice(0, 3)
   const changed = post.updated && post.updated !== post.published
 

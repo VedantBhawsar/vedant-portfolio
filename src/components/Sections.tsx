@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useId, useRef, useState } from 'react'
 import { about, education, experience, focus, site, toolkit, writing, type Job } from '../data/content'
-import { blogPath, posts } from '../data/posts'
+import { blogPath, listedPosts } from '../data/posts'
 import { Arrow, EASE, MaybeLink, Reveal, SectionHead } from './primitives'
 
 const shell = 'mx-auto max-w-[1560px] scroll-mt-20 px-4 pt-24 md:px-8 md:pt-40'
@@ -216,7 +216,7 @@ export function Education() {
 
 export function Writing() {
   const entries = [
-    ...posts.slice(0, 4).map((p) => ({ title: p.title, excerpt: p.description, href: `${blogPath}/${p.slug}`, label: p.section })),
+    ...listedPosts.slice(0, 4).map((p) => ({ title: p.title, excerpt: p.description, href: `${blogPath}/${p.slug}`, label: p.section })),
     ...writing.posts.map((p) => ({ ...p, label: `${p.date} · Medium` })),
   ]
   return (
@@ -227,7 +227,7 @@ export function Writing() {
         title="Field Notes"
         aside={
           <MaybeLink href={blogPath} className="inline-flex items-center gap-1.5 text-sm font-medium">
-            All {posts.length} guides <Arrow className="text-accent" />
+            All {listedPosts.length} guides <Arrow className="text-accent" />
           </MaybeLink>
         }
       />

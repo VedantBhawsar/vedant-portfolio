@@ -28,4 +28,8 @@ Posts are served at `/d/<slug>` as static HTML. To add one:
 2. Write the body in `src/content/blog/<slug>.md`.
 3. Run `node scripts/og-images.mjs` to create its share image (needs Google Chrome).
 
+Set `unlisted: true` on a post to keep it off the homepage and `/d`. It is still
+published and in the sitemap. Link to it from a related post so search engines
+can reach it.
+
 The build generates the pages, structured data and `sitemap.xml`.

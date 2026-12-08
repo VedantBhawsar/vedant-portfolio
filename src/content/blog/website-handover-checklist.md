@@ -72,4 +72,6 @@ Work in this order:
 4. Contact the registrar or hosting company's support with that evidence.
 5. Save a copy of your public pages and images in the meantime.
 
+If the work itself is incomplete, here is [how to rescue an unfinished web project](/d/take-over-unfinished-web-project).
+
 Then put account ownership in your next [contract](/d/freelance-web-development-contract) from the first day, so you never have to do this again.

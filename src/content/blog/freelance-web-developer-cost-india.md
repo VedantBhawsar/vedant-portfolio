@@ -27,7 +27,7 @@ Treat both as rough guides. Hostinger sells website builders and Second Talent p
 
 ## What moves the price
 
-**Custom logic.** Pages that show information are cheap. Pages that make decisions cost more: pricing rules, user roles, approvals, stock.
+**Custom logic.** Pages that show information are cheap. Pages that make decisions cost more: pricing rules, user roles, approvals, stock. [Turning a spreadsheet into a web app](/d/spreadsheet-to-web-app) is a typical example.
 
 **Integrations.** Payments, WhatsApp, accounting software and maps each bring setup, testing and failure cases.
 

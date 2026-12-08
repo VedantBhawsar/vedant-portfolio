@@ -1,6 +1,6 @@
 A reliable Stripe webhook integration does five things: verifies the signature, saves the event, replies quickly, processes it in the background, and ignores duplicates. Miss one and you eventually get a customer who paid but has no access.
 
-I built [HookScope](https://github.com/VedantBhawsar/HookScope), an open-source tool that receives, verifies and replays webhooks. This checklist comes from that work and from Stripe's own documentation. If you aren't a developer, read the first section and the last one.
+I built [HookScope](https://github.com/VedantBhawsar/HookScope), an open-source tool that receives, verifies and replays webhooks. This checklist comes from that work and from Stripe's own documentation. If you aren't a developer, read the first section and the last one. Selling in India? See the [Razorpay integration checklist](/d/razorpay-integration-checklist).
 
 ## What a webhook does, in plain English
 
