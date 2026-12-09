@@ -14,7 +14,7 @@ React is a library for building interfaces. On its own, it builds the page insid
 | Browser extension or embeddable widget | React with Vite |
 | Simple brochure site | Probably no React at all |
 
-There is more than one right answer. This website is React built with Vite, and every page is turned into plain HTML when it's published, so search engines read it without running any code. For [Sniplink](https://github.com/VedantBhawsar/Sniplink), my URL shortener, I chose a plain React app because almost every screen needs a login and server rendering would add little.
+There is more than one right answer. This website is React built with Vite, and every page is turned into plain HTML when it's published, so search engines read it without running any code. For [Sniplink](/work/sniplink), my URL shortener, I chose a plain React app because almost every screen needs a login and server rendering would add little.
 
 If you're leaning towards Next.js, read [hiring a freelance Next.js developer](/d/hire-freelance-nextjs-developer).
 

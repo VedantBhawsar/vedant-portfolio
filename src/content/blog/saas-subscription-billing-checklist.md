@@ -1,6 +1,6 @@
 Subscription billing looks like one feature and turns out to be ten: trials, upgrades, downgrades, failed cards, taxes, invoices, cancellations and refunds. Most SaaS billing problems come from deciding these rules during development instead of before it.
 
-This checklist covers the decisions to make, what to build versus buy, and how to test it. I've built subscription billing with Stripe in [Sniplink](https://github.com/VedantBhawsar/Sniplink) and for client products, and the same questions come up every time.
+This checklist covers the decisions to make, what to build versus buy, and how to test it. I've built subscription billing with Stripe in [Sniplink](/work/sniplink) and for client products, and the same questions come up every time.
 
 ## Decide the rules first
 

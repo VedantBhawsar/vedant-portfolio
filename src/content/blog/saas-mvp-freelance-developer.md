@@ -6,7 +6,7 @@ The difficult part is deciding what to leave out. Here is a way to do that, with
 
 Finish this sentence: "A ___ can ___ and gets ___."
 
-For [Sniplink](https://github.com/VedantBhawsar/Sniplink), a URL shortener I built, it would be: "A marketer can shorten a link and gets click numbers." That gives four pieces: create a link, redirect quickly, record the click, show the count. Teams, custom domains and exports aren't in the sentence, so they aren't in the first version.
+For [Sniplink](/work/sniplink), a URL shortener I built, it would be: "A marketer can shorten a link and gets click numbers." That gives four pieces: create a link, redirect quickly, record the click, show the count. Teams, custom domains and exports aren't in the sentence, so they aren't in the first version.
 
 If your sentence needs an "and also", you have two products. Choose one.
 
@@ -25,7 +25,7 @@ The middle column saves the most money. If ten customers need a monthly report, 
 
 Avoid plans that go "all the database, then all the backend, then all the screens". You can't test anything until the end.
 
-Ask for complete slices instead. [ClipFlow](https://github.com/VedantBhawsar/clipflow), my tool for YouTube creators, is built this way. Login came first, then connecting a YouTube account, then uploading and publishing a video. Automatic chapters and thumbnails come after that. The product could already publish a video before any AI was added to it.
+Ask for complete slices instead. [ClipFlow](/work/clipflow), my tool for YouTube creators, is built this way. Login came first, then connecting a YouTube account, then uploading and publishing a video. Automatic chapters and thumbnails come after that. The product could already publish a video before any AI was added to it.
 
 Ordering the work like this also protects you. If money runs out after slice three, you own something that works.
 

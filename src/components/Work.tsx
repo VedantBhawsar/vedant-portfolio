@@ -1,7 +1,10 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { earlierWork, projects, type Project } from '../data/content'
+import { caseStudies, workPath } from '../data/work'
 import { Arrow, EASE, MaybeLink, Reveal, SectionHead } from './primitives'
+
+const study = (project: Project) => caseStudies.find((s) => s.project === project.title)
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -42,6 +45,11 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">{project.summary}</p>
           <p className="mt-6 font-mono text-xs leading-relaxed text-muted">{project.stack.join(' · ')}</p>
           <div className="mt-5 flex gap-5 text-sm">
+            {study(project) && (
+              <a href={`${workPath}/${study(project)!.slug}`} className="inline-flex items-center gap-1.5 font-medium">
+                Case study <Arrow className="text-accent" />
+              </a>
+            )}
             <ProjectLink label="Live" href={project.live} />
             {project.github && <ProjectLink label="GitHub" href={project.github} />}
           </div>

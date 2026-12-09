@@ -36,7 +36,7 @@ These are the rates developers receive, not what clients pay the platform, and t
 
 **4. Where will it be hosted, and what will that cost if traffic grows?** Next.js runs on Vercel, and you can also [self-host it](https://nextjs.org/docs/app/guides/self-hosting) with Node.js or Docker. You want someone who can explain the trade-off for your budget. Here's [how the hosting options compare](/d/where-to-host-a-web-app).
 
-**5. What runs outside the request?** Video processing, bulk email and document parsing need a background worker. In [ClipFlow](https://github.com/VedantBhawsar/clipflow), my publishing tool for YouTube creators, Next.js handles the interface while a separate worker runs FFmpeg and the YouTube uploads.
+**5. What runs outside the request?** Video processing, bulk email and document parsing need a background worker. In [ClipFlow](/work/clipflow), my publishing tool for YouTube creators, Next.js handles the interface while a separate worker runs FFmpeg and the YouTube uploads.
 
 **6. How do you upgrade versions?** Major releases change behaviour. Listen for reading the upgrade guide, testing on a preview deployment, and not doing it the night before a launch.
 

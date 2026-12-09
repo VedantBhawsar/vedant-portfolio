@@ -9,7 +9,7 @@ const blogDev = (): Plugin => ({
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const path = (req.url ?? '/').split('?')[0].replace(/\/$/, '')
-      if (path !== '/d' && !path.startsWith('/d/') && path !== '/hire' && path !== '/sitemap.xml') return next()
+      if (path !== '/d' && !path.startsWith('/d/') && path !== '/hire' && path !== '/work' && !path.startsWith('/work/') && path !== '/sitemap.xml') return next()
       try {
         const { blogPages, sitemap } = await server.ssrLoadModule('/src/entry-server.tsx')
         if (path === '/sitemap.xml') {

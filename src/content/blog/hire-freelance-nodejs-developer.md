@@ -23,7 +23,7 @@ You'll hear these names in proposals. All three are sound choices.
 - **Fastify** is also small, with request validation built in.
 - **NestJS** brings a fixed structure. It's more to learn, and it helps when several people share one codebase.
 
-In [HookScope](https://github.com/VedantBhawsar/HookScope), my open-source webhook tool, I used two of them. Express runs the management API, and a separate Fastify service receives the webhooks. Keeping intake separate means a busy dashboard can't slow it down.
+In [HookScope](/work/hookscope), my open-source webhook tool, I used two of them. Express runs the management API, and a separate Fastify service receives the webhooks. Keeping intake separate means a busy dashboard can't slow it down.
 
 The reason matters more than the choice. Be wary of "it's the best one", and listen for something about your project.
 
@@ -31,7 +31,7 @@ The reason matters more than the choice. Be wary of "it's the best one", and lis
 
 **1. What happens if this request is sent twice?** People double-click and networks retry. For orders and payments, a good answer involves a unique key enforced by the database.
 
-**2. What would you move to a background queue?** Emails, PDFs and calls to slow services shouldn't make a user wait. In [Sniplink](https://github.com/VedantBhawsar/Sniplink), my URL shortener, the redirect happens straight away, and the click is put in a queue and saved to the database afterwards.
+**2. What would you move to a background queue?** Emails, PDFs and calls to slow services shouldn't make a user wait. In [Sniplink](/work/sniplink), my URL shortener, the redirect happens straight away, and the click is put in a queue and saved to the database afterwards.
 
 **3. What happens when an outside service is down?** Listen for time limits, retries with growing delays, and an alert when retries run out.
 

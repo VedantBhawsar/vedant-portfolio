@@ -4,7 +4,7 @@ A multi-tenant SaaS app serves many customer organisations from one system, with
 
 A tenant is one customer organisation: a company, a clinic, a school. It has its own users, settings and data. Multi-tenancy means they all share the same application and infrastructure instead of each getting their own copy.
 
-In [HookScope](https://github.com/VedantBhawsar/HookScope), my open-source webhook tool, each team creates projects and endpoints, and every webhook, alert and replay belongs to one of those. Every query has to stay inside the right boundary.
+In [HookScope](/work/hookscope), my open-source webhook tool, each team creates projects and endpoints, and every webhook, alert and replay belongs to one of those. Every query has to stay inside the right boundary.
 
 ## Three ways to separate data
 

@@ -1,6 +1,7 @@
 import { Arrow } from '../components/primitives'
 import { projects, site } from '../data/content'
 import { blogPath } from '../data/posts'
+import { caseStudies, workPath } from '../data/work'
 import { Layout } from './pages'
 
 export const hirePath = '/hire'
@@ -179,13 +180,19 @@ export function HirePage() {
               <p className="mt-3 leading-relaxed text-ink-2">{p.summary.split('. ')[0].replace(/\.$/, '')}.</p>
               <p className="mt-4 font-mono text-xs text-muted">{p.stack.slice(0, 4).join(' · ')}</p>
               <p className="mt-4 flex gap-5 text-sm font-medium">
+                {caseStudies.some((s) => s.project === p.title) && (
+                  <a href={`${workPath}/${caseStudies.find((s) => s.project === p.title)!.slug}`} className="inline-flex items-center gap-1.5">Case study <Arrow className="text-accent" /></a>
+                )}
                 {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">Live <Arrow className="text-accent" /></a>}
                 {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">GitHub <Arrow className="text-accent" /></a>}
               </p>
             </li>
           ))}
         </ul>
-        <a href="/#experience" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">Full experience <Arrow className="text-accent" /></a>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+          <a href={workPath} className="inline-flex items-center gap-1.5">All case studies <Arrow className="text-accent" /></a>
+          <a href="/#experience" className="inline-flex items-center gap-1.5">Full experience <Arrow className="text-accent" /></a>
+        </p>
       </section>
 
       <section aria-labelledby="faq" className={`${shell} pt-20 md:pt-28`}>

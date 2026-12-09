@@ -26,7 +26,7 @@ Check how usage is billed. Bandwidth, function time and image optimisation can g
 
 ## App platforms
 
-Background workers, queues, scheduled jobs and long-running tasks don't fit well on frontend platforms. In [ClipFlow](https://github.com/VedantBhawsar/clipflow), my publishing tool for YouTube creators, the web app and the video processing worker are separate pieces for exactly this reason. App platforms such as Render and Railway run both, plus managed databases, without you maintaining servers.
+Background workers, queues, scheduled jobs and long-running tasks don't fit well on frontend platforms. In [ClipFlow](/work/clipflow), my publishing tool for YouTube creators, the web app and the video processing worker are separate pieces for exactly this reason. App platforms such as Render and Railway run both, plus managed databases, without you maintaining servers.
 
 ## Your own server
 

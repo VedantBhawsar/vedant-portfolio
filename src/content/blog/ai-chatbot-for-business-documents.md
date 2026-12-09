@@ -1,6 +1,6 @@
 An AI chatbot that answers from your own documents has two parts: search that finds the right passages, and a language model that writes an answer from them. When the answers are bad, look at the search first.
 
-This approach is called RAG, short for retrieval-augmented generation. I built [DocSense](https://github.com/VedantBhawsar/DocSense), an open-source app for asking questions about PDFs, and this guide covers what to know before you pay someone to build one for you.
+This approach is called RAG, short for retrieval-augmented generation. I built [DocSense](/work/docsense), an open-source app for asking questions about PDFs, and this guide covers what to know before you pay someone to build one for you.
 
 ## Do you need one?
 

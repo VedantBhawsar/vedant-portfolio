@@ -127,7 +127,7 @@ export const projects: Project[] = [
     title: 'DocSense',
     summary:
       'Full-stack RAG platform enabling semantic search over user-uploaded documents — a vector similarity pipeline with sub-100ms retrieval latency and an async ingestion pipeline with BullMQ and Redis.',
-    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'pgvector', 'Claude API', 'BullMQ'],
+    stack: ['Next.js', 'Express', 'Bun', 'PostgreSQL', 'pgvector', 'BullMQ'],
     live: 'https://docsense.vedxnt.com/',
     github: 'https://github.com/VedantBhawsar/DocSense',
     image: unsplash('1586281380349-632531db7ed4'),

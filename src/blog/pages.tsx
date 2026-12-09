@@ -18,13 +18,14 @@ export function Layout({ children }: { children: ReactNode }) {
           <a href="/" className="font-serif text-[1.4rem] leading-none">{site.name}</a>
           <nav aria-label="Primary" className="flex items-center gap-5 md:gap-7">
             {nav.map((item) => {
-              const writing = item.href === '#writing'
+              // On these pages, Work and Writing go to the case studies and guides.
+              const own = { '#work': '/work', '#writing': blogPath }[item.href]
               const page = !item.href.startsWith('#')
               return (
                 <a
                   key={item.href}
-                  href={writing ? blogPath : page ? item.href : `/${item.href}`}
-                  className={`link-underline py-3 text-sm text-ink-2 hover:text-ink ${writing || page ? '' : 'hidden lg:block'}`}
+                  href={own ?? (page ? item.href : `/${item.href}`)}
+                  className={`link-underline py-3 text-sm text-ink-2 hover:text-ink ${own || page ? '' : 'hidden lg:block'}`}
                 >
                   {item.label}
                 </a>
@@ -42,7 +43,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer className={`${shell} mt-24 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-rule py-6`}>
         <p className="label">© 2026 {site.name}</p>
-        <p className="label"><a href="/">Portfolio</a> · <a href="/hire">Hire me</a> · <a href={blogPath}>All guides</a></p>
+        <p className="label"><a href="/">Portfolio</a> · <a href="/hire">Hire me</a> · <a href="/work">Case studies</a> · <a href={blogPath}>All guides</a></p>
       </footer>
     </div>
   )

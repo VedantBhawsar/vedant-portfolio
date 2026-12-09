@@ -6,6 +6,8 @@ import { site } from '../data/content'
 import { blogPath, listedPosts, posts, type Post } from '../data/posts'
 import { hireDescription, hirePath, hireTitle, HirePage, rate } from './hire'
 import { BlogIndex, PostPage, type Heading } from './pages'
+import { caseStudies, workPath, type CaseStudy } from '../data/work'
+import { projectFor, StudyPage, studyUrl, workDescription, WorkIndex, workTitle } from './work'
 
 const origin = 'https://www.vedxnt.com'
 const personId = `${origin}/#person`
@@ -16,6 +18,7 @@ const blogDescription =
   'Practical guides to hiring a freelance full stack developer: costs, contracts, project briefs, MVPs, integrations and handover.'
 
 const bodies = import.meta.glob<string>('../content/blog/*.md', { query: '?raw', import: 'default', eager: true })
+const studyBodies = import.meta.glob<string>('../content/work/*.md', { query: '?raw', import: 'default', eager: true })
 
 export const postUrl = (post: Post) => `${blogPath}/${post.slug}`
 const ogImage = (slug: string) => `${origin}/og/${slug}.jpg`
@@ -28,7 +31,10 @@ const escape = (text: string) =>
 function renderBody(post: Post) {
   const source = bodies[`../content/blog/${post.slug}.md`]
   if (!source) throw new Error(`Missing src/content/blog/${post.slug}.md`)
+  return renderMarkdown(source)
+}
 
+function renderMarkdown(source: string) {
   const headings: Heading[] = []
   const marked = new Marked({
     renderer: {
@@ -170,9 +176,81 @@ export function blogPages(): Page[] {
     html: renderToStaticMarkup(<HirePage />),
   }
 
+  const work: Page = {
+    path: workPath,
+    head: head({
+      title: workTitle,
+      description: workDescription,
+      path: workPath,
+      image: ogImage('work'),
+      graph: [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${origin}${workPath}#page`,
+          name: workTitle,
+          description: workDescription,
+          url: `${origin}${workPath}`,
+          author: { '@id': personId },
+          hasPart: caseStudies.map((s) => ({ '@type': 'Article', headline: s.title, url: `${origin}${studyUrl(s)}` })),
+        },
+        person,
+        breadcrumbs([['Home', '/'], ['Case studies', workPath]]),
+      ],
+    }),
+    html: renderToStaticMarkup(<WorkIndex />),
+  }
+
+  const studies: Page[] = caseStudies.map((study: CaseStudy) => {
+    const source = studyBodies[`../content/work/${study.slug}.md`]
+    if (!source) throw new Error(`Missing src/content/work/${study.slug}.md`)
+    const { html, words } = renderMarkdown(source)
+    const path = studyUrl(study)
+    const project = projectFor(study)
+    return {
+      path,
+      head: head({
+        title: study.title,
+        description: study.description,
+        path,
+        image: ogImage(`work-${study.slug}`),
+        graph: [
+          {
+            '@type': 'Article',
+            '@id': `${origin}${path}#article`,
+            headline: study.title,
+            description: study.description,
+            url: `${origin}${path}`,
+            image: { '@type': 'ImageObject', url: ogImage(`work-${study.slug}`), width: 1200, height: 675 },
+            datePublished: isoDate(study.published),
+            dateModified: isoDate(study.published),
+            author: { '@type': 'Person', '@id': personId, name: site.name, url: `${origin}/` },
+            publisher: { '@id': personId },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `${origin}${path}` },
+            about: {
+              '@type': 'SoftwareApplication',
+              name: project.title,
+              applicationCategory: 'WebApplication',
+              operatingSystem: 'Web',
+              url: project.live,
+              ...(project.github ? { sameAs: [project.github] } : {}),
+              creator: { '@id': personId },
+            },
+            wordCount: words,
+            inLanguage: 'en',
+          },
+          person,
+          breadcrumbs([['Home', '/'], ['Case studies', workPath], [study.project, path]]),
+        ],
+      }),
+      html: renderToStaticMarkup(<StudyPage study={study} html={html} />),
+    }
+  })
+
   return [
     index,
     hire,
+    work,
+    ...studies,
     ...posts.map((post) => {
       const { html, headings, words } = renderBody(post)
       const path = postUrl(post)
@@ -206,7 +284,7 @@ export function blogPages(): Page[] {
 }
 
 export function sitemap() {
-  const latest = posts.map((p) => p.updated ?? p.published).sort().at(-1)!
+  const latest = [...posts.map((p) => p.updated ?? p.published), ...caseStudies.map((s) => s.published)].sort().at(-1)!
   const entry = (path: string, day: string) => `  <url>\n    <loc>${origin}${path}</loc>\n    <lastmod>${day}</lastmod>\n  </url>`
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -214,6 +292,8 @@ export function sitemap() {
     entry('/', latest),
     entry(hirePath, latest),
     entry(blogPath, latest),
+    entry(workPath, caseStudies.map((s) => s.published).sort().at(-1)!),
+    ...caseStudies.map((s) => entry(studyUrl(s), s.published)),
     ...posts.map((p) => entry(postUrl(p), p.updated ?? p.published)),
     '</urlset>',
     '',
