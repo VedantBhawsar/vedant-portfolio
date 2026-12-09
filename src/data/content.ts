@@ -10,6 +10,8 @@ export const site = {
   role: 'Full Stack Engineer',
   location: 'Bengaluru, India',
   email: 'vedxntbhavsar@gmail.com',
+  /** A 30-minute video call, booked through Cal.com. */
+  booking: 'https://cal.com/vedant-bhawsar/book-a-google-meet-call',
   resume: 'https://drive.google.com/file/d/1uZ2Yj19byjA6XJsaXhyOg-tX-khFGHfZ/view?usp=sharing',
   socials: [
     { label: 'GitHub', href: 'https://github.com/VedantBhawsar' },

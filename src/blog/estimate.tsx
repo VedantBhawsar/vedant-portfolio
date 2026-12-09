@@ -1,4 +1,5 @@
 import { Arrow } from '../components/primitives'
+import { site } from '../data/content'
 import { blogPath } from '../data/posts'
 import { bases, designs, estimate, features, hoursPerWeek, launchShare, money, rate, weekRange, type Item } from '../data/estimate'
 import { Layout } from './pages'
@@ -104,6 +105,9 @@ export function EstimatePage() {
               <button type="button" data-send className="group mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 bg-ink px-5 py-3.5 text-sm font-medium text-paper transition-transform active:scale-[0.97]">
                 Send me this estimate <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
+              <a href={site.booking} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-rule-strong px-5 py-3 text-sm font-medium transition-[background-color,transform] hover:bg-paper active:scale-[0.97]">
+                Or book a call <Arrow className="text-accent" />
+              </a>
               <p className="mt-4 text-xs leading-relaxed text-ink-2">
                 A planning range, not a quote. Timeline assumes {hoursPerWeek} focused hours a week. I'll reply with questions and a written estimate per feature.
               </p>

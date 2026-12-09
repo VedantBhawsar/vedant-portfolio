@@ -7,7 +7,7 @@ const shell = 'mx-auto max-w-[1560px] px-4 md:px-8'
 const reveal = (delay = 0) => ({ 'data-reveal': '', style: { '--d': `${delay}s` } as React.CSSProperties })
 
 export const workTitle = 'Case Studies: SaaS, Payments and AI Projects'
-export const workDescription = `How ${site.name} built ClipFlow, HookScope, Sniplink and DocSense: the problem, the architecture, and the trade-offs behind each one.`
+export const workDescription = `How ${site.name} built Dorayme, ClipFlow, HookScope, Sniplink and DocSense: the problem, how each one works, and the trade-offs behind it.`
 export const studyUrl = (study: CaseStudy) => `${workPath}/${study.slug}`
 export const projectFor = (study: CaseStudy): Project => {
   const project = projects.find((p) => p.title === study.project)
@@ -38,7 +38,7 @@ export function WorkIndex() {
           How I build, <em className="text-accent">case by case.</em>
         </h1>
         <p className="mt-7 mb-14 max-w-[60ch] text-lg leading-relaxed text-ink-2 md:mb-20" {...reveal(0.25)}>
-          Four products I designed and built on my own, end to end. Each write-up covers the problem, how it works, and the decisions I'd make the same way for a client.
+          Products I've built end to end, for a client and on my own. Each write-up covers the problem, how it works, and the decisions behind it.
         </p>
         <ul className="border-b border-rule">
           {caseStudies.map((study) => <StudyRow key={study.slug} study={study} />)}
@@ -53,7 +53,7 @@ export function StudyPage({ study, html }: { study: CaseStudy; html: string }) {
   const others = caseStudies.filter((s) => s !== study)
   const details: [string, React.ReactNode][] = [
     ['Role', study.role],
-    ['Built', study.built],
+    ...(study.built ? [['Built', study.built] as [string, React.ReactNode]] : []),
     ['Stack', project.stack.join(', ')],
     [
       'Links',
@@ -76,7 +76,7 @@ export function StudyPage({ study, html }: { study: CaseStudy; html: string }) {
         </h1>
         <p className="mt-7 max-w-[62ch] text-lg leading-relaxed text-ink-2 md:text-xl md:leading-[1.5]" {...reveal(0.24)}>{project.summary}</p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-rule pt-6 md:grid-cols-4" {...reveal(0.32)}>
+        <dl className={`mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-rule pt-6 ${study.built ? "md:grid-cols-4" : "md:grid-cols-3"}`} {...reveal(0.32)}>
           {details.map(([term, value]) => (
             <div key={term} className="min-w-0">
               <dt className="label">{term}</dt>
@@ -110,6 +110,7 @@ export function StudyPage({ study, html }: { study: CaseStudy; html: string }) {
               </p>
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
                 <a href="/hire#enquiry" className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-paper transition-transform active:scale-[0.97]">Start an enquiry <Arrow /></a>
+                <a href={site.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-3">Book a call <Arrow className="text-accent" /></a>
                 <a href="/hire" className="inline-flex items-center gap-1.5 py-3">Rates and how I work <Arrow className="text-accent" /></a>
               </p>
             </aside>

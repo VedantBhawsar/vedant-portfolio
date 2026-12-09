@@ -14,13 +14,29 @@ export type CaseStudy = {
   description: string
   kind: string
   role: string
-  built: string
+  /** When it was built. Leave out if unknown. */
+  built?: string
   /** Three short facts shown above the write-up. */
   facts: [value: string, label: string][]
   published: string
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'dorayme',
+    project: 'Dorayme',
+    title: 'Dorayme: A Healthcare Platform for Doctors, Patients and Admins',
+    description:
+      'How I built Dorayme, an integrative healthcare platform with a doctor portal for care plans, a patient app with subscriptions, and an admin console.',
+    kind: 'Client project · Healthcare',
+    role: 'Full stack developer',
+    facts: [
+      ['3 apps', 'for doctors, patients and admins'],
+      ['3 therapies', 'meditation, sound healing and yoga in care plans'],
+      ['Stripe', 'subscription checkout for patients'],
+    ],
+    published: '2026-12-09',
+  },
   {
     slug: 'clipflow',
     project: 'ClipFlow',

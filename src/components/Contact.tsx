@@ -60,9 +60,14 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
-              <a href="/hire" className="mt-8 inline-flex items-center gap-2 border border-[#f2ede3]/40 px-5 py-3 text-sm font-medium transition-colors hover:bg-[#f2ede3]/10">
-                Hiring for a project? Rates and how I work <Arrow />
-              </a>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={site.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#f2ede3] px-5 py-3 text-sm font-medium text-[#0f0e0c] transition-transform active:scale-[0.97]">
+                  Book a call <Arrow />
+                </a>
+                <a href="/hire" className="inline-flex items-center gap-2 border border-[#f2ede3]/40 px-5 py-3 text-sm font-medium transition-colors hover:bg-[#f2ede3]/10">
+                  Hiring for a project? Rates and how I work <Arrow />
+                </a>
+              </div>
             </div>
           </div>
 

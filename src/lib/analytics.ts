@@ -30,10 +30,12 @@ export function initAnalytics() {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
   document.head.append(script)
 
-  // Anyone clicking an email link anywhere on the site.
+  // Anyone clicking an email or call-booking link anywhere on the site.
   document.addEventListener('click', (event) => {
-    const link = (event.target as Element | null)?.closest?.('a[href^="mailto:"]')
-    if (link) track('contact_click', { method: 'email', link_location: location.pathname })
+    const link = (event.target as Element | null)?.closest?.('a[href^="mailto:"], a[href*="cal.com/"]')
+    if (!link) return
+    const method = link.getAttribute('href')!.startsWith('mailto:') ? 'email' : 'book_call'
+    track('contact_click', { method, link_location: location.pathname })
   })
 }
 

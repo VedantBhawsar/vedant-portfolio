@@ -57,7 +57,7 @@ const services = [
 
 const steps = [
   ['Tell me about it', 'A few lines about what you need, or a one-page brief. I reply with questions.'],
-  ['A short call', 'We agree on what the first version must do, and what can wait.'],
+  ['A short call', 'Booked online at a time that suits you. We agree on what the first version must do, and what can wait.'],
   ['A written estimate', 'Hours per feature, what is excluded, and the milestones. You can see what each piece costs.'],
   ['Build in small slices', 'A preview link you can open every week. Code, hosting and accounts stay in your name from day one.'],
   ['Hand over', 'Documentation, a tested backup, and everything you need to run it without me.'],
@@ -113,8 +113,8 @@ export function HirePage() {
             <a href="#enquiry" className="group inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform active:scale-[0.97]">
               Start an enquiry <Arrow className="rotate-90 transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
-            <a href="#rates" className="inline-flex items-center gap-2 border border-rule-strong px-5 py-3 text-sm font-medium transition-[background-color,transform] hover:bg-paper-2 active:scale-[0.97]">
-              See rates
+            <a href={site.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-rule-strong px-5 py-3 text-sm font-medium transition-[background-color,transform] hover:bg-paper-2 active:scale-[0.97]">
+              Book a call <Arrow className="text-accent" />
             </a>
           </div>
         </div>
@@ -218,6 +218,10 @@ export function HirePage() {
             <p className="mt-4 leading-relaxed text-ink-2">
               Sending opens your email app with your answers filled in. Prefer to write it yourself? Email{' '}
               <a href={`mailto:${site.email}`} className="break-words underline decoration-accent underline-offset-4">{site.email}</a>.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-2">
+              Rather talk it through?{' '}
+              <a href={site.booking} target="_blank" rel="noreferrer" className="underline decoration-accent underline-offset-4">Book a call</a> at a time that suits you.
             </p>
           </div>
           <form

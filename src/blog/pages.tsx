@@ -125,6 +125,7 @@ export function PostPage({ post, html, headings, minutes }: { post: Post; html: 
               </p>
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
                 <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>
+                <a href={site.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">Book a call <Arrow className="text-accent" /></a>
                 <a href="/hire" className="inline-flex items-center gap-1.5">Rates and how I work <Arrow className="text-accent" /></a>
               </p>
             </aside>
