@@ -73,14 +73,14 @@ function JobRow({ job, open, onToggle }: { job: Job; open: boolean; onToggle: ()
           className="group grid w-full cursor-pointer grid-cols-12 items-baseline gap-x-6 gap-y-1 py-6 text-left md:py-8"
         >
           <span className="label tabular col-span-12 md:col-span-3">{job.when}</span>
-          <span className="col-span-10 font-serif text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.01em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 md:col-span-5">
+          <span className="col-span-10 col-start-1 row-start-2 font-serif text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.01em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 md:col-span-5 md:col-start-auto md:row-start-auto">
             {job.company}
           </span>
-          <span className="col-span-10 row-start-3 text-sm text-ink-2 md:col-span-3 md:row-start-auto">
+          <span className="col-span-10 col-start-1 row-start-3 mt-1 text-sm text-ink-2 md:col-span-3 md:col-start-auto md:row-start-auto md:mt-0">
             {job.role}
             {job.current && <span className="ml-2 text-accent">Ongoing</span>}
           </span>
-          <span className="col-span-2 row-start-2 justify-self-end md:col-span-1 md:row-start-auto" aria-hidden>
+          <span className="col-span-2 col-start-11 row-start-2 self-center justify-self-end md:col-span-1 md:col-start-auto md:row-start-auto md:self-auto" aria-hidden>
             <svg viewBox="0 0 14 14" width="14" height="14" className={`transition-transform duration-500 ease-out-expo ${open ? 'rotate-45' : ''}`}>
               <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.2" />
             </svg>
