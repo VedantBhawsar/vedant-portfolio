@@ -9,7 +9,7 @@ const shell = 'mx-auto max-w-[1560px] px-4 md:px-8'
 const formatDate = (day: string) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(day))
 
-function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="grain">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-70 focus:bg-paper focus:p-3">Skip to content</a>
@@ -19,11 +19,12 @@ function Layout({ children }: { children: ReactNode }) {
           <nav aria-label="Primary" className="flex items-center gap-5 md:gap-7">
             {nav.map((item) => {
               const writing = item.href === '#writing'
+              const page = !item.href.startsWith('#')
               return (
                 <a
                   key={item.href}
-                  href={writing ? blogPath : `/${item.href}`}
-                  className={`link-underline py-3 text-sm text-ink-2 hover:text-ink ${writing ? '' : 'hidden lg:block'}`}
+                  href={writing ? blogPath : page ? item.href : `/${item.href}`}
+                  className={`link-underline py-3 text-sm text-ink-2 hover:text-ink ${writing || page ? '' : 'hidden lg:block'}`}
                 >
                   {item.label}
                 </a>
@@ -41,7 +42,7 @@ function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer className={`${shell} mt-24 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-rule py-6`}>
         <p className="label">© 2026 {site.name}</p>
-        <p className="label"><a href="/">Portfolio</a> · <a href={blogPath}>All guides</a></p>
+        <p className="label"><a href="/">Portfolio</a> · <a href="/hire">Hire me</a> · <a href={blogPath}>All guides</a></p>
       </footer>
     </div>
   )
@@ -123,7 +124,7 @@ export function PostPage({ post, html, headings, minutes }: { post: Post; html: 
               </p>
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
                 <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>
-                <a href="/#work" className="inline-flex items-center gap-1.5">See my work <Arrow className="text-accent" /></a>
+                <a href="/hire" className="inline-flex items-center gap-1.5">Rates and how I work <Arrow className="text-accent" /></a>
               </p>
             </aside>
           </div>

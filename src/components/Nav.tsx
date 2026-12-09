@@ -45,6 +45,8 @@ export function Nav() {
   }, [open])
 
   const jump = (href: string) => (e: React.MouseEvent) => {
+    // Links to other pages, such as /hire, navigate normally.
+    if (!href.startsWith('#')) return
     e.preventDefault()
     setOpen(false)
     go(href)

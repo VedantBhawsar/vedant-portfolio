@@ -23,7 +23,7 @@ h1 { font: 400 112px/1 Instrument, serif; letter-spacing: -0.015em; text-wrap: b
 p { display: flex; justify-content: space-between; border-top: 2px solid #b23a1e; padding-top: 24px }
 </style><span>${label}</span><h1>${title}</h1><p><span>Vedant Bhavsar</span><span>vedxnt.com</span></p>`
 
-for (const { slug, title, section } of [{ slug: 'index', title: 'Freelance web development, explained', section: 'Guides' }, ...posts]) {
+for (const { slug, title, section } of [{ slug: 'index', title: 'Freelance web development, explained', section: 'Guides' }, { slug: 'hire', title: 'Hire a freelance full stack developer', section: 'Freelance · Bengaluru' }, ...posts]) {
   const out = resolve(root, `public/og/${slug}.jpg`)
   if (existsSync(out)) continue
   const html = resolve(temp, `${slug}.html`)

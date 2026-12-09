@@ -46,3 +46,22 @@ if (toc) {
   addEventListener('resize', queue)
   update()
 }
+
+// The enquiry form on /hire opens the visitor's email app with their answers.
+const enquiry = document.querySelector<HTMLFormElement>('form[data-enquiry]')
+enquiry?.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const data = new FormData(enquiry)
+  const value = (key: string) => String(data.get(key) ?? '').trim() || '-'
+  const subject = `Project enquiry: ${value('type') === '-' ? 'new project' : value('type')}`
+  const body = [
+    `Name: ${value('name')}`,
+    `Company or project: ${value('company')}`,
+    `What I need: ${value('type')}`,
+    `Budget: ${value('budget')}`,
+    `Deadline: ${value('deadline')}`,
+    '',
+    value('details'),
+  ].join('\n')
+  location.href = `mailto:${enquiry.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+})

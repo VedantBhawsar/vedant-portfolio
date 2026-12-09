@@ -4,6 +4,7 @@ import { Marked } from 'marked'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { site } from '../data/content'
 import { blogPath, listedPosts, posts, type Post } from '../data/posts'
+import { hireDescription, hirePath, hireTitle, HirePage, rate } from './hire'
 import { BlogIndex, PostPage, type Heading } from './pages'
 
 const origin = 'https://www.vedxnt.com'
@@ -140,8 +141,38 @@ export function blogPages(): Page[] {
     html: renderToStaticMarkup(<BlogIndex />),
   }
 
+  const hire: Page = {
+    path: hirePath,
+    head: head({
+      title: hireTitle,
+      description: hireDescription,
+      path: hirePath,
+      image: ogImage('hire'),
+      graph: [
+        {
+          '@type': 'Service',
+          '@id': `${origin}${hirePath}#service`,
+          name: 'Freelance full stack development',
+          serviceType: 'Web application development',
+          description: hireDescription,
+          url: `${origin}${hirePath}`,
+          provider: { '@id': personId },
+          areaServed: 'Worldwide',
+          offers: [
+            { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', price: rate.inr, priceCurrency: 'INR', unitCode: 'HUR' } },
+            { '@type': 'Offer', priceSpecification: { '@type': 'UnitPriceSpecification', price: rate.usd, priceCurrency: 'USD', unitCode: 'HUR' } },
+          ],
+        },
+        person,
+        breadcrumbs([['Home', '/'], ['Hire', hirePath]]),
+      ],
+    }),
+    html: renderToStaticMarkup(<HirePage />),
+  }
+
   return [
     index,
+    hire,
     ...posts.map((post) => {
       const { html, headings, words } = renderBody(post)
       const path = postUrl(post)
@@ -181,6 +212,7 @@ export function sitemap() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     entry('/', latest),
+    entry(hirePath, latest),
     entry(blogPath, latest),
     ...posts.map((p) => entry(postUrl(p), p.updated ?? p.published)),
     '</urlset>',

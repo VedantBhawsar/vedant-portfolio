@@ -58,6 +58,9 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
+              <a href="/hire" className="mt-8 inline-flex items-center gap-2 border border-[#f2ede3]/40 px-5 py-3 text-sm font-medium transition-colors hover:bg-[#f2ede3]/10">
+                Hiring for a project? Rates and how I work <Arrow />
+              </a>
             </div>
           </div>
 
