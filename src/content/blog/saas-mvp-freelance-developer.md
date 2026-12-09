@@ -49,7 +49,7 @@ Common tools also make it easier for the next developer to take over.
 
 ## What it might cost
 
-It depends on the path, so ask for hours per slice. The arithmetic is simple: at the $20–$52 an hour [Second Talent reports](https://www.secondtalent.com/cost-to-hire/india/) for mid-level full stack freelancers in India, a 200-hour MVP comes to $4,000–$10,400. Change the hours to match your own estimate.
+It depends on the path, so ask for hours per slice. The arithmetic is simple: at the $20–$52 an hour [Second Talent reports](https://www.secondtalent.com/cost-to-hire/india/) for mid-level full stack freelancers in India, a 200-hour MVP comes to $4,000–$10,400. Change the hours to match your own estimate, or get a range from the [cost calculator](/cost-calculator).
 
 Keep some of the budget back, perhaps a quarter, for the month after launch. That's when you find out what to fix.
 

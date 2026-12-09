@@ -50,7 +50,7 @@ Ask for an estimate in hours per feature, even if you pay a fixed price. Here is
 | Testing and launch | 9 | ₹13,500 |
 | **Total** | **70** | **₹1,05,000** |
 
-The numbers are illustrative. The breakdown is the useful part: you can see that moving online payment to phase two saves ₹21,000, and have that conversation before work starts.
+For a quick range for your own project, try my [web app cost calculator](/cost-calculator). The numbers above are illustrative. The breakdown is the useful part: you can see that moving online payment to phase two saves ₹21,000, and have that conversation before work starts.
 
 ## Costs people forget
 

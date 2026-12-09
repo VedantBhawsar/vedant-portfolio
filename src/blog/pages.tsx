@@ -43,7 +43,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer className={`${shell} mt-24 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-rule py-6`}>
         <p className="label">© 2026 {site.name}</p>
-        <p className="label"><a href="/">Portfolio</a> · <a href="/hire">Hire me</a> · <a href="/work">Case studies</a> · <a href={blogPath}>All guides</a></p>
+        <p className="label"><a href="/">Portfolio</a> · <a href="/hire">Hire me</a> · <a href="/cost-calculator">Cost calculator</a> · <a href="/work">Case studies</a> · <a href={blogPath}>All guides</a></p>
       </footer>
     </div>
   )

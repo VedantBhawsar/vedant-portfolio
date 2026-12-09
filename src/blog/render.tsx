@@ -7,6 +7,8 @@ import { blogPath, listedPosts, posts, type Post } from '../data/posts'
 import { hireDescription, hirePath, hireTitle, HirePage, rate } from './hire'
 import { BlogIndex, PostPage, type Heading } from './pages'
 import { caseStudies, workPath, type CaseStudy } from '../data/work'
+import { estimatePath } from '../data/estimate'
+import { EstimatePage, estimateDescription, estimateTitle } from './estimate'
 import { projectFor, StudyPage, studyUrl, workDescription, WorkIndex, workTitle } from './work'
 
 const origin = 'https://www.vedxnt.com'
@@ -246,9 +248,37 @@ export function blogPages(): Page[] {
     }
   })
 
+  const calculator: Page = {
+    path: estimatePath,
+    head: head({
+      title: estimateTitle,
+      description: estimateDescription,
+      path: estimatePath,
+      image: ogImage('cost-calculator'),
+      graph: [
+        {
+          '@type': 'WebApplication',
+          '@id': `${origin}${estimatePath}#app`,
+          name: 'Web app cost calculator',
+          description: estimateDescription,
+          url: `${origin}${estimatePath}`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' },
+          author: { '@id': personId },
+        },
+        person,
+        breadcrumbs([['Home', '/'], ['Cost calculator', estimatePath]]),
+      ],
+    }),
+    html: renderToStaticMarkup(<EstimatePage />),
+  }
+
   return [
     index,
     hire,
+    calculator,
     work,
     ...studies,
     ...posts.map((post) => {
@@ -291,6 +321,7 @@ export function sitemap() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     entry('/', latest),
     entry(hirePath, latest),
+    entry(estimatePath, latest),
     entry(blogPath, latest),
     entry(workPath, caseStudies.map((s) => s.published).sort().at(-1)!),
     ...caseStudies.map((s) => entry(studyUrl(s), s.published)),

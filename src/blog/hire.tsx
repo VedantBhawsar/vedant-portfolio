@@ -2,10 +2,11 @@ import { Arrow } from '../components/primitives'
 import { projects, site } from '../data/content'
 import { blogPath } from '../data/posts'
 import { caseStudies, workPath } from '../data/work'
+import { rate as rates } from '../data/estimate'
 import { Layout } from './pages'
 
 export const hirePath = '/hire'
-export const rate = { inr: 1500, usd: 20 }
+export const rate = { inr: rates.INR, usd: rates.USD }
 export const hireTitle = 'Hire a Freelance Full Stack Developer in Bengaluru'
 export const hireDescription = `Hire ${site.name}, a freelance full stack developer in Bengaluru, for SaaS MVPs, web apps, payments and AI features. ₹1,500 or $20 an hour.`
 
@@ -153,7 +154,7 @@ export function HirePage() {
           <ul className="col-span-12 space-y-3 leading-relaxed text-ink-2 md:col-span-4">
             <li>Every estimate is broken down in hours per feature.</li>
             <li>Larger work is split into milestones you can check before the next one starts.</li>
-            <li>Not sure about the budget? Here's <a href={guide('freelance-web-developer-cost-india')} className="underline decoration-accent underline-offset-4">what projects typically cost</a>.</li>
+            <li>Not sure about the budget? Try the <a href="/cost-calculator" className="underline decoration-accent underline-offset-4">cost calculator</a>, or read <a href={guide('freelance-web-developer-cost-india')} className="underline decoration-accent underline-offset-4">what projects typically cost</a>.</li>
           </ul>
         </div>
       </section>

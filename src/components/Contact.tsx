@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { site } from '../data/content'
+import { track } from '../lib/analytics'
 import { Arrow, LoopVideo, MaybeLink, Reveal } from './primitives'
 
 export function Contact() {
@@ -9,6 +10,7 @@ export function Contact() {
     try {
       await navigator.clipboard.writeText(site.email)
       setCopied(true)
+      track('copy_email', { link_location: 'contact' })
       setTimeout(() => setCopied(false), 1800)
     } catch {
       window.location.href = `mailto:${site.email}`

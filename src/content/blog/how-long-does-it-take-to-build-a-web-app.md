@@ -18,7 +18,7 @@ The second column is development. The third adds waiting: content, feedback, app
 
 A quote of 120 hours isn't three weeks. A freelancer rarely spends 40 hours a week on one client, because there are calls, invoices and usually other projects.
 
-At 25 focused hours a week, 120 hours takes just under five weeks. At 15 hours, it takes eight.
+At 25 focused hours a week, 120 hours takes just under five weeks. At 15 hours, it takes eight. The [cost calculator](/cost-calculator) turns features into hours and weeks this way.
 
 So ask two questions: "How many hours is this?" and "How many hours a week can you give it?" The second one is often missed, and it changes the date more than any technology choice.
 
