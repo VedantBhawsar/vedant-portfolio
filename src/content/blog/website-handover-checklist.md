@@ -33,7 +33,7 @@ A developer who is open about known issues is doing you a favour.
 
 ## Test it yourself
 
-1. Submit every form, and confirm the message arrives.
+1. Submit every form, and confirm the message arrives, not in spam. If it does, [here's why](/d/transactional-emails-going-to-spam).
 2. Make a real payment, then refund it.
 3. Reset a password.
 4. Change a piece of text yourself, if you were promised that you could.
@@ -48,7 +48,7 @@ The last step is the one people skip. Until you've restored a backup, you don't 
 - The site isn't blocked. Open `/robots.txt` and make sure it doesn't contain `Disallow: /` under `User-agent: *`. That line is sometimes left over from development.
 - `/sitemap.xml` opens and lists your real pages.
 - Each page has its own title and description.
-- If you replaced an older site, the old addresses redirect to the new pages.
+- If you replaced an older site, the old addresses redirect to the new pages. The [redesign SEO checklist](/d/website-redesign-seo-checklist) explains how.
 - Your sitemap is submitted in Google Search Console.
 
 ## Tidy up access
@@ -59,6 +59,7 @@ After the handover period:
 - Remove access nobody needs
 - Replace any secret key that was sent over chat or email
 - Keep the developer's contact details, and agree on a rate for small jobs
+- Agree on [how to report bugs](/d/how-to-report-a-bug-to-your-developer)
 
 This isn't about distrust. It protects the developer too, because nobody can blame them for something that happens later.
 

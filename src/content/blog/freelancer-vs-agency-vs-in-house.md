@@ -38,7 +38,7 @@ Ask who will do the work. The senior people in the sales meeting may not be the 
 - You have at least a year of work you can already describe.
 - Knowledge of your customers matters as much as the code.
 
-A full-time hire costs more than a salary: recruitment time, equipment, benefits, and the months before they know your product. If you aren't technical, your first hire is also hard to assess. A short freelance engagement can produce the codebase and the job description that make that hire easier.
+A full-time hire costs more than a salary: recruitment time, equipment, benefits, and the months before they know your product. If you aren't technical, your first hire is also hard to assess. A short freelance engagement can produce the codebase and the job description that make that hire easier. If you're weighing a partner instead of an employee, read [technical cofounder vs freelancer](/d/technical-cofounder-vs-freelance-developer).
 
 ## A mix often works best
 

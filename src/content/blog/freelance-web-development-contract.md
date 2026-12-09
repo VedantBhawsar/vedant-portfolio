@@ -28,7 +28,7 @@ That means "client owns the website" in an email is weak protection. Ask for an 
 | Changes | Cost and delay agreed in writing before work starts |
 | Ownership | Full assignment once paid |
 | Accounts | Domain, hosting and code in your name |
-| Confidentiality | What is private, and for how long |
+| Confidentiality | What is private, and for how long. Personal data also falls under the [DPDP Act](/d/dpdp-act-website-checklist) |
 | Support | Length of the bug-fix period, and what counts as a bug |
 | Ending | Notice period, payment for finished work, handover |
 

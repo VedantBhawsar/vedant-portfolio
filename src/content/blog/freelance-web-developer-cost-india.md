@@ -29,7 +29,7 @@ Treat both as rough guides. Hostinger sells website builders and Second Talent p
 
 **Custom logic.** Pages that show information are cheap. Pages that make decisions cost more: pricing rules, user roles, approvals, stock. [Turning a spreadsheet into a web app](/d/spreadsheet-to-web-app) is a typical example.
 
-**Integrations.** Payments, WhatsApp, accounting software and maps each bring setup, testing and failure cases.
+**Integrations.** Payments, [WhatsApp](/d/whatsapp-business-api-integration), accounting software and maps each bring setup, testing and failure cases.
 
 **Content.** Someone has to write the text and prepare the images. If it isn't you, it's a line in the quote.
 
@@ -39,7 +39,7 @@ Treat both as rough guides. Hostinger sells website builders and Second Talent p
 
 ## Turn hours into a budget
 
-Ask for an estimate in hours per feature, even if you pay a fixed price. Here is a made-up example for a small booking site at ₹1,500 an hour:
+Ask for an estimate in hours per feature, even if you pay a fixed price. Here is a made-up example for a small [booking site](/d/online-booking-system-development) at ₹1,500 an hour:
 
 | Feature | Hours | Cost |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The numbers are illustrative. The breakdown is the useful part: you can see that
 
 - **Domain:** ₹500–₹1,500 a year, per Hostinger
 - **Hosting:** ₹2,000–₹5,000 a year for shared hosting, ₹6,000–₹20,000 for a VPS
-- **Maintenance:** ₹1,500–₹10,000 a year for a small site with a freelancer
+- **Maintenance:** ₹1,500–₹10,000 a year for a small site with a freelancer. See [what maintenance includes](/d/website-maintenance-cost).
 - **Payment gateway fees**, charged on each transaction
 - **GST**, if your developer is registered. Ask whether the quote includes it.
 

@@ -57,7 +57,7 @@ The weak version could be three days of work or three weeks. Stop at five. If yo
 
 ### Not in this version: the most valuable section
 
-Listing what you are leaving out prevents more arguments than anything else on the page. "No customer accounts, no Hindi version, no blog yet" tells a developer exactly where the quote should stop.
+Listing what you are leaving out prevents more arguments than anything else on the page. "No customer accounts, no Hindi version, no blog yet" tells a developer exactly where the quote should stop. Things you do need, such as [accessibility](/d/website-accessibility-checklist), belong in the brief too.
 
 ### Deadline: give the reason
 

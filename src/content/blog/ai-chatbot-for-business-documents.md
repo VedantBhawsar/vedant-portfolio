@@ -33,7 +33,7 @@ Search still works, because PostgreSQL can compare every passage directly. That'
 ## What drives the cost
 
 - **Document quality.** Clean text is easy. Scans, tables and multi-column layouts take real work.
-- **Permissions.** If staff and customers may see different documents, every search has to respect that.
+- **Permissions.** If staff and customers may see different documents, every search has to respect that, just as a [multi-tenant SaaS](/d/multi-tenant-saas-explained) keeps customers apart.
 - **Updates.** Somebody has to replace old versions, or the bot will quote last year's policy.
 - **Where it lives.** A web page is simpler than WhatsApp, Slack and your help desk together.
 - **Running costs.** You pay the model provider for usage, plus hosting. Ask for an estimate per 1,000 questions.
@@ -63,5 +63,7 @@ When an answer is wrong, look at which passages were found. If the right one is 
 ## A sensible first version
 
 One set of documents, one group of users, answers with source links, and a "this was wrong" button. Run it with your own team for two weeks and read the questions people ask.
+
+For phone calls rather than text, see [AI voice agents](/d/ai-voice-agent-for-business).
 
 You'll learn which documents are missing, which is useful even if you never build version two. To plan the work, see [how to scope an MVP with a freelance developer](/d/saas-mvp-freelance-developer).

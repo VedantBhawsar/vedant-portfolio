@@ -15,7 +15,7 @@ If your sentence needs an "and also", you have two products. Choose one.
 | Build now | Do by hand | Later |
 | --- | --- | --- |
 | The one path | Onboarding calls | Teams and roles |
-| Sign-up and login | Refunds | Mobile app |
+| Sign-up and login | Refunds | [Mobile app](/d/pwa-vs-native-app) |
 | Taking payment, if you charge from day one | Monthly reports | Public API |
 | Basic error tracking | Support by email | Multiple languages |
 
@@ -34,8 +34,8 @@ Ordering the work like this also protects you. If money runs out after slice thr
 An MVP can be small, but it can't be careless with other people's data.
 
 - **Login:** use a proven library or service. Never store plain passwords.
-- **Permissions:** check on the server that each user can only open their own records.
-- **Payments:** let a provider handle card details, and [handle its webhooks properly](/d/stripe-webhook-integration-checklist).
+- **Permissions:** check on the server that each user can only open their own records. The [security checklist](/d/web-app-security-checklist) has a test you can run.
+- **Payments:** let a provider handle card details, and [handle its webhooks properly](/d/stripe-webhook-integration-checklist). For subscriptions, decide [the billing rules](/d/saas-subscription-billing-checklist) first.
 - **Backups:** switch on automatic database backups and test a restore once.
 - **Error tracking:** hear about failures before customers tell you.
 

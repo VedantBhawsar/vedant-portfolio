@@ -11,6 +11,7 @@ A full stack developer builds both what users see and what sits behind it: the d
 | Marketing site with a contact form | Frontend developer or web designer |
 | Web app with accounts and saved data | Full stack developer |
 | Existing app, new screens only | Frontend developer |
+| Online shop with standard products | [Shopify, usually](/d/shopify-vs-custom-ecommerce), set up by a developer |
 | Data pipeline or integration with no screens | [Backend developer](/d/hire-freelance-nodejs-developer) |
 | Brand, logo and visual direction | Designer first, developer second |
 
@@ -63,6 +64,6 @@ Before work starts, write down the scope, milestones, payment dates, who owns th
 
 ## Where to look
 
-Ask other founders first, because a referral comes with a track record. After that, try developers whose public work resembles your project, then the freelance marketplaces. Marketplaces give you volume and dispute handling, but you do the filtering. If you're looking abroad, read about [hiring a freelance developer in India](/d/hire-freelance-developer-india-remotely).
+Ask other founders first, because a referral comes with a track record. After that, try developers whose public work resembles your project, then [the freelance marketplaces](/d/upwork-vs-hiring-freelancer-directly). Marketplaces give you volume and dispute handling, but you do the filtering. If you're looking abroad, read about [hiring a freelance developer in India](/d/hire-freelance-developer-india-remotely).
 
 Shortlist three people, run one paid task, and decide.
