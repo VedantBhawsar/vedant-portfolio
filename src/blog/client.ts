@@ -65,3 +65,24 @@ enquiry?.addEventListener('submit', (event) => {
   ].join('\n')
   location.href = `mailto:${enquiry.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 })
+
+// Fade sections up as they scroll into view. See [data-reveal] in index.css.
+const revealed = document.querySelectorAll<HTMLElement>('[data-reveal]')
+;(window as Window & { __revealReady?: boolean }).__revealReady = true
+if (revealed.length) {
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add('is-in')
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    )
+    revealed.forEach((el) => observer.observe(el))
+  } else {
+    revealed.forEach((el) => el.classList.add('is-in'))
+  }
+}

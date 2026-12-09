@@ -16,6 +16,12 @@
           var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
           document.documentElement.classList.toggle('dark', dark)
         } catch (e) {}
+        // Hide reveal targets until the page script runs. If it never does,
+        // show everything rather than leaving parts of the page blank.
+        document.documentElement.classList.add('js')
+        setTimeout(function () {
+          if (!window.__revealReady) document.documentElement.classList.remove('js')
+        }, 3000)
       })()
     </script>
   </head>
